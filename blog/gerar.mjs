@@ -138,7 +138,7 @@ function pagina({ origin, titulo, tituloBusca, descricao, rota, artigo, corpo, t
   <meta property="og:image:alt" content="${escapar(imagem.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/logo-original.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <link rel="stylesheet" href="/assets/site.css?v=15">
   <link rel="stylesheet" href="/assets/blog.css?v=2">
   <script src="/assets/site.js?v=4" defer></script>
   <script type="application/ld+json">${JSON.stringify(dados).replaceAll("<", "\\u003c")}</script>

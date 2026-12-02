@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="horizontal" color-interpolation-filters="sRGB">
+      <feColorMatrix type="luminanceToAlpha"/>
+      <feComponentTransfer result="recorte">
+        <feFuncA type="linear" slope="6.67" intercept="-0.93"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="recorte" operator="in"/>
+    </filter>
+    <filter id="vertical" color-interpolation-filters="sRGB">
+      <feColorMatrix type="luminanceToAlpha"/>
+      <feComponentTransfer result="recorte">
+        <feFuncA type="linear" slope="6.9" intercept="-1.69"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="recorte" operator="in"/>
+    </filter>
+  </defs>
+</svg>
