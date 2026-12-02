@@ -190,6 +190,7 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 42%); }
 .hero-copy { padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1.25rem, 2.05vw, 2.25rem) clamp(1.6rem, 3vw, 3rem) clamp(0rem, 3.2vw, 3.2rem); }
 .hero-copy h1 { color: #f2f3f5; text-shadow: 0 2px 4px #000c, 0 6px 16px #000b; }
+.hero-copy p { max-width: 46ch; margin-top: .8rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem clamp(.66rem, 1.65vw, 1.5rem); margin-top: 1.15rem; }
 .hero-whatsapp {
   display: grid;
