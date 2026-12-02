@@ -18,6 +18,7 @@ export const areas = {
 export const artigos = [
   {
     slug: "divorcio-em-belem",
+    imagemAlt: "Duas alianças de prata e uma caneta sobre documentos para divórcio em cartório.",
     tituloBusca: "Como fazer o divórcio em cartório em Belém",
     area: "familia",
     titulo: "Como fazer o divórcio em Belém e o que levar ao cartório",
@@ -43,6 +44,7 @@ export const artigos = [
   },
   {
     slug: "usucapiao-em-belem",
+    imagemAlt: "Chaves de um imóvel sobre uma planta, em referência aos documentos de usucapião.",
     tituloBusca: "Como funciona a usucapião em Belém",
     area: "imobiliario",
     titulo: "Quando a usucapião pode regularizar um imóvel em Belém",
@@ -68,6 +70,7 @@ export const artigos = [
   },
   {
     slug: "rescisao-trabalhista-em-belem",
+    imagemAlt: "Calculadora, caneta e folhas usadas para conferir verbas da rescisão trabalhista.",
     tituloBusca: "Como conferir a rescisão trabalhista em Belém",
     area: "trabalho",
     titulo: "Como conferir as verbas da rescisão trabalhista em Belém",
@@ -93,6 +96,7 @@ export const artigos = [
   },
   {
     slug: "pensao-alimenticia-em-belem",
+    imagemAlt: "Mãos organizam recibos de despesas da criança junto a um calendário para calcular a pensão alimentícia.",
     tituloBusca: "Como pedir pensão alimentícia em Belém",
     area: "familia",
     titulo: "Como pedir, revisar ou cobrar pensão alimentícia em Belém",
@@ -117,6 +121,7 @@ export const artigos = [
   },
   {
     slug: "intimacao-para-depor-em-belem",
+    imagemAlt: "Envelope aberto com uma folha e um celular ilustram a conferência de uma intimação para depor.",
     tituloBusca: "O que fazer após uma intimação em Belém",
     area: "criminal",
     titulo: "O que fazer ao receber uma intimação para depor em Belém",
@@ -142,6 +147,7 @@ export const artigos = [
   },
   {
     slug: "auxilio-acidente-em-belem",
+    imagemAlt: "Trabalhador com uma órtese no punho junto a documentos médicos, em referência ao auxílio-acidente.",
     tituloBusca: "Como pedir auxílio-acidente em Belém",
     area: "previdenciario",
     titulo: "Quem pode receber auxílio-acidente em Belém e como pedir",
@@ -167,6 +173,7 @@ export const artigos = [
   },
   {
     slug: "compra-online-em-belem",
+    imagemAlt: "Embalagem de uma compra online aberta ao lado de um celular com ícone de sacola.",
     tituloBusca: "Direitos na compra online em Belém",
     area: "consumidor",
     titulo: "Como resolver atraso ou devolução de compra online em Belém",
@@ -191,6 +198,7 @@ export const artigos = [
   },
   {
     slug: "inventario-em-belem",
+    imagemAlt: "Fotografias de família, pastas e uma chave representam os documentos e bens de um inventário.",
     tituloBusca: "Prazo e documentos para inventário em Belém",
     area: "familia",
     titulo: "Como abrir inventário em Belém e preparar a partilha",
@@ -216,6 +224,7 @@ export const artigos = [
   },
   {
     slug: "cobranca-de-divida-em-belem",
+    imagemAlt: "Mão confere uma fatura ao lado de outros comprovantes para a cobrança de dívida.",
     tituloBusca: "Como funciona a cobrança de dívida em Belém",
     area: "civel",
     titulo: "Como cobrar uma dívida em Belém e escolher o procedimento",
@@ -240,6 +249,7 @@ export const artigos = [
   },
   {
     slug: "contratos-empresariais-em-belem",
+    imagemAlt: "Duas pessoas revisam as cláusulas de um contrato empresarial antes de assinar.",
     tituloBusca: "Como revisar contratos empresariais em Belém",
     area: "empresarial",
     titulo: "Quais cláusulas revisar em contratos empresariais em Belém",

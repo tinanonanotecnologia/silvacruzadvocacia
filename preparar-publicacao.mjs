@@ -45,8 +45,12 @@ if (origin) {
 
   await writeFile(new URL("sitemap.xml", publicDirectory), [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...["/", ...blog.rotas].map((rota) => `  <url><loc>${origin}${rota}</loc></url>`),
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    `  <url><loc>${pageUrl}</loc></url>`,
+    ...blog.paginas.map(({ rota, imagem }) => {
+      const capa = imagem ? `<image:image><image:loc>${origin}${imagem}</image:loc></image:image>` : "";
+      return `  <url><loc>${origin}${rota}</loc>${capa}</url>`;
+    }),
     "</urlset>",
     "",
   ].join("\n"), "utf8");
