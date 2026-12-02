@@ -1,0 +1,7 @@
+/revisao/
+/outputs/
+/LEIA-ME.md
+*.tar.gz
+.env
+.env.*
+/.vercel/

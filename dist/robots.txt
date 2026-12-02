@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silva-cruz-advogados.pimetools0001.chatgpt.site/sitemap.xml
