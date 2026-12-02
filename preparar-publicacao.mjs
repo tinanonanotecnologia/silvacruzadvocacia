@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { gerarBlog } from "./blog/gerar.mjs";
 
 const [argument] = process.argv.slice(2);
 let origin;
@@ -40,14 +41,16 @@ if (origin) {
     "  <!-- fim-metadados-publicacao -->",
   ].join("\n");
 
+  const blog = await gerarBlog(html, origin, publicDirectory);
+
   await writeFile(new URL("sitemap.xml", publicDirectory), [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    `  <url><loc>${pageUrl}</loc></url>`,
+    ...["/", ...blog.rotas].map((rota) => `  <url><loc>${origin}${rota}</loc></url>`),
     "</urlset>",
     "",
   ].join("\n"), "utf8");
-  await writeFile(homepage, html.replace(markers, metadata), "utf8");
+  await writeFile(homepage, blog.html.replace(markers, metadata), "utf8");
   await writeFile(new URL("robots.txt", publicDirectory), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, "utf8");
   console.log(`Metadados e arquivos de busca preparados para ${pageUrl}`);
 }
