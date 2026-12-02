@@ -208,7 +208,7 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
 .hero-whatsapp img { width: .96rem; height: .96rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-whatsapp { animation: whatsapp-pulse 1.45s ease-in-out 3; }
+  .hero-whatsapp { animation: whatsapp-pulse 1.45s ease-in-out infinite; }
 }
 
 @keyframes whatsapp-pulse {
