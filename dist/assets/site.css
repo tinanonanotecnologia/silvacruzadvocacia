@@ -489,7 +489,7 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
 .social-dialog-bar h2 { font-size: 1.2rem; margin: 0; }
 .social-dialog-bar .button { cursor: pointer; }
 .social-dialog iframe { width: 100%; height: 100%; border: 0; border-radius: .25rem; background: var(--onyx); }
-#facebook-player iframe { max-width: 22.5rem; justify-self: center; }
+#facebook .social-play::after { content: "↗"; margin: 0; border: 0; font-size: 1.25rem; line-height: 1; }
 .social-original { display: flex; justify-content: center; align-items: center; min-height: 2.25rem; font-size: .88rem; }
 @media (max-width: 38rem) { .social-cover { height: clamp(17rem, 88vw, 23rem); } }
 
