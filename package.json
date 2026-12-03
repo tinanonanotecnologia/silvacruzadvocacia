@@ -1,0 +1,7 @@
+{
+  "name": "silvacruzadvocacia",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "10.6.3"
+  }
+}

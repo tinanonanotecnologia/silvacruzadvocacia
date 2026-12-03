@@ -6,3 +6,4 @@
 .env.*
 /.vercel/
 /dist/blog/
+/node_modules/

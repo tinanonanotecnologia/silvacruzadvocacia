@@ -23,9 +23,11 @@
   <link rel="icon" href="assets/logo-original.webp" type="image/webp">
   <link rel="stylesheet" href="assets/site.css?v=16">
   <link rel="stylesheet" href="assets/blog.css?v=2">
+  <link rel="stylesheet" href="assets/contato.css">
   <script src="assets/site.js?v=4" defer></script>
   <script src="assets/carrossel.js?v=2" defer></script>
   <script src="assets/social.js?v=2" defer></script>
+  <script src="assets/contato.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -555,9 +557,83 @@
         <a class="social-original" target="_blank" rel="noopener noreferrer">Abrir no Facebook</a>
       </dialog>
     </section>
+
+    <section class="section contact-section" id="contato" aria-labelledby="titulo-contato" tabindex="-1">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <h2 id="titulo-contato">Fale com o escritório</h2>
+          <p>Selecione a área de interesse e conte brevemente como podemos ajudar.</p>
+          <a class="text-link contact-email" href="mailto:silva.cruzadv@gmail.com">
+            <span class="line-icon icon-mail" aria-hidden="true"></span>
+            silva.cruzadv@gmail.com
+          </a>
+        </div>
+
+        <form class="contact-form" action="/api/contato/" method="post">
+          <div class="contact-fields">
+            <div class="contact-field">
+              <label for="contato-nome">Seu nome</label>
+              <span class="contact-input">
+                <span class="line-icon icon-people" aria-hidden="true"></span>
+                <input id="contato-nome" name="nome" autocomplete="name" placeholder="Nome completo" required maxlength="100">
+              </span>
+            </div>
+            <div class="contact-field">
+              <label for="contato-email">Seu e-mail</label>
+              <span class="contact-input">
+                <span class="line-icon icon-mail" aria-hidden="true"></span>
+                <input id="contato-email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required maxlength="254">
+              </span>
+            </div>
+            <div class="contact-field">
+              <label for="contato-telefone">WhatsApp <span>(opcional)</span></label>
+              <span class="contact-input">
+                <span class="line-icon icon-phone" aria-hidden="true"></span>
+                <input id="contato-telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(91) 90000-0000" maxlength="25">
+              </span>
+            </div>
+            <div class="contact-field">
+              <label for="contato-area">Área de interesse</label>
+              <span class="contact-input">
+                <span class="line-icon icon-scale" aria-hidden="true"></span>
+                <select id="contato-area" name="area" aria-describedby="contato-area-detalhes" required>
+                  <option value="" disabled selected>Selecione uma área</option>
+                  <option value="familia" data-services="Divórcio, guarda, pensão alimentícia e sucessões.">Direito de Família</option>
+                  <option value="trabalho" data-services="Defesa de direitos trabalhistas e rescisões.">Direito do Trabalho</option>
+                  <option value="civel" data-services="Contratos, indenizações e responsabilidade civil.">Direito Civil</option>
+                  <option value="criminal" data-services="Defesa em processos criminais e inquéritos.">Direito Criminal</option>
+                  <option value="consumidor" data-services="Defesa dos direitos do consumidor.">Direito do Consumidor</option>
+                  <option value="imobiliario" data-services="Compra, venda e regularização de imóveis.">Direito Imobiliário</option>
+                  <option value="empresarial" data-services="Consultoria e contratos empresariais.">Direito Empresarial</option>
+                  <option value="previdenciario" data-services="Aposentadorias e benefícios previdenciários.">Direito Previdenciário</option>
+                </select>
+              </span>
+              <p id="contato-area-detalhes" class="contact-area-details" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="contact-field">
+            <label for="contato-mensagem">Sua mensagem</label>
+            <span class="contact-input contact-input-message">
+              <span class="line-icon icon-document" aria-hidden="true"></span>
+              <textarea id="contato-mensagem" name="mensagem" rows="4" maxlength="1200" aria-describedby="contato-ajuda" placeholder="Descreva brevemente o motivo do contato." required></textarea>
+            </span>
+            <p class="contact-note" id="contato-ajuda">Envie apenas o necessário para o primeiro contato. Evite documentos e dados sensíveis.</p>
+          </div>
+          <div hidden>
+            <label for="contato-site">Site</label>
+            <input id="contato-site" name="site" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="contact-submit">
+            <button class="button button-primary" type="submit">Enviar mensagem <span class="arrow" aria-hidden="true">→</span></button>
+            <p class="contact-note">Os dados serão enviados por e-mail ao escritório para responder ao seu contato.</p>
+          </div>
+          <p class="contact-status" id="contato-status" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer" id="contato" aria-label="Contato" tabindex="-1">
+  <footer class="site-footer" id="rodape" aria-label="Contato" tabindex="-1">
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#inicio"><img src="assets/marca-vertical.png" width="248" height="189" alt="Silva Cruz Advogados, início" loading="lazy" decoding="async"></a>
@@ -576,7 +652,7 @@
       <a class="text-link" href="https://wa.me/5591991617385">WhatsApp</a>
       <details class="privacy">
         <summary>Privacidade</summary>
-        <p>Este site não utiliza formulários, cookies próprios ou ferramentas de rastreamento. O conteúdo do Instagram ou do Facebook carrega ao abrir um Reel ou uma publicação. Ao escolher e-mail, telefone ou WhatsApp, o atendimento segue pelo canal selecionado.</p>
+        <p>O formulário envia os dados preenchidos ao e-mail do escritório para responder ao contato. O site não grava os dados do formulário em banco próprio e não utiliza cookies próprios ou ferramentas de rastreamento. O conteúdo do Instagram ou do Facebook carrega ao abrir um Reel ou uma publicação. Ao escolher e-mail, telefone ou WhatsApp, o atendimento segue pelo canal selecionado.</p>
       </details>
     </div>
   </footer>
