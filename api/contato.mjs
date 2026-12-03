@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { areas } from "../blog/conteudo.mjs";
+import { renderizarEmailDeContato } from "../lib/contato-email.mjs";
 
 const destinatario = process.env.VERCEL_ENV === "preview"
   ? process.env.CONTACT_TEST_EMAIL?.trim()
@@ -96,6 +97,7 @@ export function criarFormulario(enviarMensagem) {
           to: destinatario,
           replyTo: { address: email },
           subject: "Novo contato pelo site · " + assunto,
+          html: renderizarEmailDeContato({ nome, email, telefone, area: assunto, mensagem }),
           text: [
             "Nome: " + nome,
             "E-mail: " + email,
