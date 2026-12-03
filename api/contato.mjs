@@ -107,8 +107,12 @@ export function criarFormulario(enviarMensagem) {
         });
         if (!enviado) return responder(503, avisoIndisponivel);
         return responder(200, "Mensagem enviada. O escritório responderá pelos dados informados.");
-      } catch {
-        console.error("Não foi possível entregar o e-mail do formulário.");
+      } catch (erro) {
+        const codigo = typeof erro?.code === "string" && /^[A-Z][A-Z0-9]{2,19}$/.test(erro.code)
+          ? erro.code
+          : "DESCONHECIDO";
+        const respostaSmtp = Number.isInteger(erro?.responseCode) ? erro.responseCode : 0;
+        console.error(`Não foi possível entregar o e-mail do formulário. Código: ${codigo}. SMTP: ${respostaSmtp}.`);
         return responder(502, avisoIndisponivel);
       }
     },
