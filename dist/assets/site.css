@@ -70,7 +70,7 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
 }
 .header-inner { display: flex; min-height: var(--header-height); align-items: center; justify-content: space-between; gap: clamp(.9rem, 2vw, 2.1rem); }
 .wordmark { flex: 0 0 auto; width: clamp(9.25rem, 16vw, 15.15rem); }
-.wordmark img { filter: url("marca-transparencia.svg#horizontal"); }
+.wordmark img, .copy-notice img { filter: url("marca-transparencia.svg#horizontal"); }
 .navigation ul { display: flex; align-items: center; gap: clamp(.34rem, 1.58vw, 1.75rem); padding: 0; list-style: none; }
 .navigation a:not(.button) {
   display: inline-flex;
