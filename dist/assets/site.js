@@ -46,3 +46,33 @@ document.addEventListener("keydown", (event) => {
     toggle.focus();
   }
 });
+
+const copyNotice = document.createElement("dialog");
+copyNotice.className = "copy-notice";
+copyNotice.setAttribute("aria-labelledby", "copy-notice-title");
+copyNotice.innerHTML = `
+  <img src="/assets/marca-horizontal.png" width="370" height="102" alt="Silva Cruz Advogados">
+  <h2 id="copy-notice-title">Conteúdo do site protegido pela Lei. é Proibido copiar</h2>
+  <form method="dialog">
+    <button class="button button-primary" type="submit" autofocus>Entendi</button>
+  </form>
+`;
+document.body.append(copyNotice);
+
+function blockSiteCopy(event) {
+  const target = event.target;
+  if (target instanceof Element && (
+    target.isContentEditable || target.closest("input, textarea, select")
+  )) return;
+
+  event.preventDefault();
+  if (!copyNotice.open) copyNotice.showModal();
+}
+
+document.addEventListener("contextmenu", blockSiteCopy);
+document.addEventListener("copy", blockSiteCopy);
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "c") {
+    blockSiteCopy(event);
+  }
+});
