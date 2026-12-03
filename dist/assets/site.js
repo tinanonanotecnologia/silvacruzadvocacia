@@ -52,7 +52,7 @@ copyNotice.className = "copy-notice";
 copyNotice.setAttribute("aria-labelledby", "copy-notice-title");
 copyNotice.innerHTML = `
   <img src="/assets/marca-horizontal.png" width="370" height="102" alt="Silva Cruz Advogados">
-  <h2 id="copy-notice-title">Conteúdo do site protegido pela Lei. é Proibido copiar</h2>
+  <h2 id="copy-notice-title"><strong>Conteúdo do site protegido pela Lei nº 9.610/1998, art. 29, inciso I</strong><br>É Proibido copiar</h2>
   <form method="dialog">
     <button class="button button-primary" type="submit" autofocus>Entendi</button>
   </form>

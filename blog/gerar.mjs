@@ -140,7 +140,7 @@ function pagina({ origin, titulo, tituloBusca, descricao, rota, artigo, corpo, t
   <link rel="icon" href="/assets/logo-original.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site.css?v=19">
   <link rel="stylesheet" href="/assets/blog.css?v=2">
-  <script src="/assets/site.js?v=5" defer></script>
+  <script src="/assets/site.js?v=6" defer></script>
   <script type="application/ld+json">${JSON.stringify(dados).replaceAll("<", "\\u003c")}</script>
 </head>
 <body class="blog-page">
