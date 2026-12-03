@@ -1,7 +1,9 @@
 import nodemailer from "nodemailer";
 import { areas } from "../blog/conteudo.mjs";
 
-const destinatario = "silva.cruzadv@gmail.com";
+const destinatario = process.env.VERCEL_ENV === "preview"
+  ? process.env.CONTACT_TEST_EMAIL?.trim()
+  : "silva.cruzadv@gmail.com";
 const tamanhoMaximo = 18_000;
 const avisoIndisponivel = "O envio está indisponível no momento. Você pode usar o e-mail do escritório.";
 
@@ -84,6 +86,8 @@ export function criarFormulario(enviarMensagem) {
         || !/^\d{7,16}$/.test(telefone.replace(/\D/g, "")))) {
         return responder(400, "Confira o número do WhatsApp ou deixe esse campo em branco.");
       }
+
+      if (!destinatario) return responder(503, avisoIndisponivel);
 
       const assunto = areas[area].nome;
       try {
