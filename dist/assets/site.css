@@ -349,16 +349,15 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
   background: radial-gradient(ellipse at 18% 30%, #3e4248bb, #15181ce6 51%, #131518f2 76%), var(--texture);
 }
 .founder-grid { display: grid; grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); gap: 1.35rem; align-items: stretch; }
-.founder-photo { position: relative; min-height: 17rem; overflow: hidden; }
-.founder-photo img {
-  position: absolute;
-  width: 100%;
-  max-width: 30rem;
-  left: 50%;
-  top: -18%;
-  transform: translateX(-50%);
-  mask: url("mascara-fundador.webp") center / 100% 100% no-repeat;
+.founder-photo {
+  align-self: center;
+  max-width: 27rem;
+  overflow: hidden;
+  border: 1px solid #a1a8b180;
+  border-radius: .55rem;
+  background: #14171a;
 }
+.founder-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 77%; }
 .founder-copy { padding-block: .95rem 1.1rem; }
 .founder-copy h2 { margin-bottom: .18rem; }
 .founder-subtitle { font-size: clamp(1rem, 1.42vw, 1.22rem); }
@@ -624,8 +623,8 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
   .office-photo img { aspect-ratio: 1.9; }
   .practice, .team, .services { padding-block: 1.1rem; }
   .founder-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .founder-photo { min-height: clamp(13rem, 66vw, 19rem); }
-  .founder-photo img { width: min(100%, 23rem); top: -15%; }
+  .founder-grid { gap: 1rem; }
+  .founder-photo { width: min(100%, 25rem); margin-inline: auto; }
   .founder-copy { padding-block: .35rem 1.2rem; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .footer-grid > * + * { border-left: 0; border-top: 1px solid #acb0b68c; }
