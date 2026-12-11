@@ -6,7 +6,7 @@ const destinatario = process.env.VERCEL_ENV === "preview"
   ? process.env.CONTACT_TEST_EMAIL?.trim()
   : "silva.cruzadv@gmail.com";
 const senha = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
-const tamanhoMaximo = 18_000;
+export const tamanhoMaximo = 18_000;
 const avisoIndisponivel = "O envio está indisponível no momento. Você pode usar o e-mail do escritório.";
 
 function responder(status, mensagem, headers) {
