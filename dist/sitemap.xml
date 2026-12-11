@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://silva-cruz-advogados.pimetools0001.chatgpt.site/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.silvacruzadvocacia.com.br/</loc></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/</loc></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/divorcio-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/divorcio-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/usucapiao-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/usucapiao-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/rescisao-trabalhista-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/rescisao-trabalhista-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/pensao-alimenticia-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/pensao-alimenticia-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/intimacao-para-depor-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/intimacao-para-depor-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/auxilio-acidente-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/auxilio-acidente-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/compra-online-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/compra-online-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/inventario-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/inventario-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/cobranca-de-divida-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/cobranca-de-divida-em-belem.webp</image:loc></image:image></url>
+  <url><loc>https://www.silvacruzadvocacia.com.br/blog/contratos-empresariais-em-belem/</loc><image:image><image:loc>https://www.silvacruzadvocacia.com.br/assets/blog/contratos-empresariais-em-belem.webp</image:loc></image:image></url>
 </urlset>

@@ -1,0 +1,196 @@
+
+.institutional-section { padding-block: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(140deg,#181b1eeb,#0b0d10ed),var(--texture); }
+.institutional-values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.institutional-values { list-style:none; padding:0; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.institutional-card { padding:clamp(1rem,2vw,1.55rem); }
+.institutional-card :is(h2,h3), .institutional-intro h3 { margin-bottom:.7rem; }
+.institutional-card p + p, .institutional-intro p + p { margin-top:.55rem; }
+.institutional-card p, .institutional-intro p { color:var(--copy); line-height:1.6; }
+.institutional-title { margin:1.7rem 0 .9rem; }
+.institutional-brand { margin-top:1.5rem; }
+.institutional-brand p, .founder-message p { max-width:78ch; }
+.institutional-intro { margin-top:.85rem; }
+.team-intro { margin-bottom:1.2rem; max-width:78ch; }
+.founder-message blockquote { margin:.75rem 0 1.1rem; padding-left:1rem; border-left:2px solid var(--silver); }
+.founder-message figcaption { color:var(--silver); }
+.office-copy p { overflow-wrap:break-word; }
+@media(max-width:60rem) { .institutional-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:36rem) { .institutional-values { grid-template-columns:1fr; } }
+
+
+.institutional-tabcard { display:grid; grid-template-columns:minmax(11rem,21%) minmax(0,1fr); overflow:hidden; }
+.institutional-tablist { display:grid; align-content:start; gap:.25rem; padding:.85rem; background:#0b0d108a; border-right:1px solid #c3c7cc49; }
+.institutional-tablist button { min-height:2.85rem; padding:.55rem .75rem; border:1px solid transparent; border-radius:.28rem; background:transparent; color:var(--copy); cursor:pointer; font-size:.84rem; font-weight:600; text-align:left; }
+.institutional-tablist button:hover { background:#c3c7cc18; color:var(--ice); }
+.institutional-tablist button[aria-selected="true"] { background:linear-gradient(125deg,#f3f4f6,#b6bec8); color:var(--onyx); border-color:var(--ice); }
+.institutional-tabpanels { padding:clamp(1.15rem,3.2vw,2.9rem); }
+.institutional-editorial { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:start; gap:clamp(1.15rem,3vw,2.75rem); }
+.institutional-editorial h3 { margin:0 0 .85rem; font-size:clamp(1.65rem,3.1vw,2.6rem); }
+.institutional-lead { color:var(--ice); font:400 clamp(1.07rem,1.65vw,1.4rem)/1.45 var(--display); }
+.institutional-reading { padding-left:clamp(1rem,2vw,1.65rem); border-left:1px solid #c3c7cc60; max-width:64ch; color:var(--copy); font-size:.91rem; line-height:1.65; }
+.institutional-reading p + p { margin-top:.65rem; }
+@media(max-width:65rem) {
+  .institutional-editorial { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .institutional-reading { padding:1rem 0 0; border-left:0; border-top:1px solid #c3c7cc60; }
+}
+@media(max-width:46rem) {
+  .institutional-tabcard { grid-template-columns:minmax(0,1fr); }
+  .institutional-tablist { grid-template-columns:repeat(2,minmax(0,1fr)); border-right:0; border-bottom:1px solid #c3c7cc49; }
+}
+
+.office-slideshow { position:relative; aspect-ratio:1.65; background:radial-gradient(ellipse,#24292f,#111315); }
+.office-slideshow .office-slide { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; object-position:center; opacity:0; transition:opacity .7s ease; }
+.office-slideshow .office-slide.is-active { opacity:1; }
+@media(prefers-reduced-motion:reduce) { .office-slideshow .office-slide { transition:none; } }
+
+.founder-message {
+  padding:clamp(1.85rem,5vw,4rem);
+  background:#171717;
+}
+.founder-message::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border:clamp(2.5rem,7vw,6rem) solid transparent;
+  border-image:url("carta-mensagem-fundador.webp") 150 fill / 1 stretch;
+}
+.founder-message blockquote {
+  border-left-color:#c3c7cc88;
+  padding-left:clamp(.7rem,1.6vw,1.25rem);
+}
+
+.institutional-brand {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+  gap: clamp(1.35rem, 4vw, 3.25rem);
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+}
+.brand-identity {
+  display: grid;
+  place-items: center;
+  padding-inline-end: clamp(1.35rem, 4vw, 3.25rem);
+  border-inline-end: 1px solid #c3c7cc55;
+  background: radial-gradient(ellipse at center, #c3c7cc12, transparent 72%);
+}
+.brand-identity img { display: block; width: min(100%, 17rem); height: auto; }
+.brand-copy .brand-lead {
+  color: #f3f4f6;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.3rem, 1.9vw, 1.85rem);
+  line-height: 1.3;
+}
+.brand-story {
+  margin: 1rem 0;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+  color: var(--copy);
+  line-height: 1.6;
+}
+.brand-story li + li { margin-top: .3rem; }
+.brand-story li::marker { color: #c3c7cc; }
+.brand-copy .brand-closing {
+  border-top: 1px solid #c3c7cc55;
+  padding-top: .8rem;
+  color: #f3f4f6;
+  font-weight: 600;
+}
+#titulo-nossa-marca { scroll-margin-top: 6rem; }
+@media (max-width: 42rem) {
+  .institutional-brand { grid-template-columns: minmax(0, 1fr); }
+  .brand-identity {
+    padding: .65rem 0 1.35rem;
+    border-inline-end: 0;
+    border-bottom: 1px solid #c3c7cc55;
+  }
+  .brand-identity img { width: min(100%, 12rem); }
+}
+
+.brand-identity img {
+  filter: url("marca-transparencia.svg#vertical");
+  mask: url("mascara-marca-vertical.webp") center / 100% 100% no-repeat;
+}
+.founder-photo img { object-position: center 34%; }
+
+.founder-photo {
+  align-self: end;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 43rem) {
+  .founder-photo {
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+.founder-copy { max-width: 48rem; }
+
+@media (min-width: 43.001rem) {
+  .founder-grid {
+    grid-template-columns: minmax(0, clamp(13rem, 24vw, 19rem)) minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+  }
+  .founder-copy {
+    align-self: center;
+    padding-block: 1.5rem;
+  }
+}
+
+@media (max-width: 43rem) {
+  .founder-grid { gap: .75rem; }
+  .founder-photo { width: min(100%, 17rem); }
+}
+.institutional-tablist button {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  overflow-wrap: anywhere;
+}
+.institutional-tablist .line-icon { --icon-size: 1.2rem; }
+.institutional-tablist button[aria-selected="true"] .line-icon { filter: brightness(.15); }
+.hero-photo { overflow: hidden; }
+.hero-photo .hero-slide { position: absolute; inset: 0; opacity: 0; }
+.hero-photo .hero-slide:first-child { opacity: 1; }
+.hero-photo .hero-slide--fachada-projeto { object-position: center 18%; }
+.hero-photo .hero-slide--equipe-interna { object-position: center 27%; }
+.hero-photo .hero-slide--equipe-fachada { object-position: center 64%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo .hero-slide { animation: hero-slide-fade 21s linear infinite; }
+  .hero-photo .hero-slide:nth-child(2) { animation-delay: -14s; }
+  .hero-photo .hero-slide:nth-child(3) { animation-delay: -7s; }
+}
+
+@keyframes hero-slide-fade {
+  0%, 28.5% { opacity: 1; }
+  33.333%, 95.2% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 43rem) {
+  .hero::before { background: linear-gradient(180deg, #0b0d1030, #0b0d10b0); }
+  .hero-photo { aspect-ratio: 1.42; }
+  .hero-photo .hero-slide { aspect-ratio: auto; }
+  .hero-photo .hero-slide--fachada-projeto { object-position: center 14%; }
+  .hero-photo .hero-slide--equipe-interna { object-position: center 28%; }
+  .hero-photo .hero-slide--equipe-fachada { object-position: center 67%; }
+}
+@media (min-width: 43.001rem) {
+  .hero .hero-photo {
+    left: 23%;
+    mask-image: linear-gradient(90deg, transparent, #000 22%);
+  }
+  .hero-photo::after {
+    background: linear-gradient(90deg, #0b0d10ad, #0b0d1070 30%, #0b0d1026 64%, transparent 86%),
+      linear-gradient(180deg, #0b0d1026, transparent 30%);
+  }
+}
+@media (max-width: 43rem) {
+  .hero-photo::after { background: linear-gradient(180deg, #0b0d1030, transparent 28%); }
+}
+.member-portrait .portrait-matheus-bronze { object-position: 50% 25%; }
+.member-portrait .portrait-daniel-lisboa { object-position: 38% 15%; }
+.member-portrait .portrait-marcela-ferro { object-position: 65% 20%; }
