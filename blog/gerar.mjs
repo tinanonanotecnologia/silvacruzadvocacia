@@ -22,6 +22,7 @@ function caminho(artigo) {
 }
 
 function caminhoCapa(artigo, miniatura = false) {
+  if (artigo.capa) return "/blog-capa/" + artigo.capa;
   return "/assets/blog/" + artigo.slug + (miniatura ? "-640.webp" : ".webp");
 }
 
