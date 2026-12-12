@@ -183,7 +183,7 @@ function paginaArtigo(artigo, porSlug) {
       ${texto.trim()}
     </section>`).join("\n");
   const perguntas = artigo.perguntas.map(([pergunta, resposta]) => `<div><dt>${escapar(pergunta)}</dt><dd>${escapar(resposta)}</dd></div>`).join("\n");
-  const fontes = artigo.fontes.map(([nome, url]) => `<li><a class="text-link" href="${url}">${escapar(nome)}</a></li>`).join("\n");
+  const fontes = artigo.fontes.map(([nome, url]) => `<li><a class="text-link" href="${escapar(url)}">${escapar(nome)}</a></li>`).join("\n");
   return `<article>
     <header class="container blog-article-header">
       <div>
@@ -201,15 +201,15 @@ function paginaArtigo(artigo, porSlug) {
     <div class="container blog-article-grid">
       <nav class="silver-card blog-toc" aria-label="Nesta página">
         <p class="blog-label">Neste artigo</p>
-        <ul>${topicos}<li><a href="#perguntas">Perguntas frequentes</a></li><li><a href="#fontes">Fontes oficiais</a></li></ul>
+        <ul>${topicos}<li${perguntas ? "" : " hidden"}><a href="#perguntas">Perguntas frequentes</a></li><li${fontes ? "" : " hidden"}><a href="#fontes">Fontes oficiais</a></li></ul>
       </nav>
       <div class="blog-prose">
         ${secoes}
-        <section aria-labelledby="perguntas">
+        <section aria-labelledby="perguntas"${perguntas ? "" : " hidden"}>
           <h2 id="perguntas">Perguntas frequentes</h2>
           <dl class="blog-questions">${perguntas}</dl>
         </section>
-        <section aria-labelledby="fontes">
+        <section aria-labelledby="fontes"${fontes ? "" : " hidden"}>
           <h2 id="fontes">Fontes oficiais</h2>
           <ul>${fontes}</ul>
         </section>

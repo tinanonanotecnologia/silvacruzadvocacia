@@ -18,3 +18,17 @@ for (const group of document.querySelectorAll("[data-article-sections]")) {
     title.focus();
   });
 }
+
+for (const group of document.querySelectorAll("[data-article-pairs]")) {
+  const list = group.querySelector("[data-pair-list]");
+  const add = group.querySelector("[data-add-pair]");
+  const template = group.querySelector("template");
+  add.disabled = list.childElementCount >= 16;
+  add.addEventListener("click", () => {
+    if (list.childElementCount >= 16) return;
+    const item = template.content.firstElementChild.cloneNode(true);
+    list.append(item);
+    add.disabled = list.childElementCount >= 16;
+    item.querySelector("input").focus();
+  });
+}
