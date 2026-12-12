@@ -277,17 +277,7 @@ export function renderizarBlog(html, origin, artigos, { previa = false } = {}) {
       corpo: paginaArtigo(artigo, porSlug),
     })),
   ];
-  const guiasPorArea = new Map();
-  for (const artigo of artigos) {
-    if (!guiasPorArea.has(artigo.area)) guiasPorArea.set(artigo.area, artigo);
-  }
-  const homeComGuias = html.replace(/(<li id="servico-([a-z]+)"[^>]*>[\s\S]*?)(?:<!-- inicio-guia-area -->[\s\S]*?<!-- fim-guia-area -->)?(<\/li>)/g,
-    (_item, inicioItem, area, fimItem) => {
-      const guia = guiasPorArea.get(area);
-      const link = guia ? `<!-- inicio-guia-area --><a class="service-guide" href="${caminho(guia)}">${escapar(guia.titulo)}</a><!-- fim-guia-area -->` : "";
-      return inicioItem + link + fimItem;
-    });
-  const capaDoSite = homeComGuias.replace(marcadores, () => `${inicio}\n  ${artigos.length ? carrossel(artigos) : ""}\n  ${fim}`);
+  const capaDoSite = html.replace(marcadores, () => `${inicio}\n  ${artigos.length ? carrossel(artigos) : ""}\n  ${fim}`);
   return {
     html: usarTagManager ? incluirTagManager(capaDoSite) : capaDoSite,
     paginas: paginas.map((config) => {
