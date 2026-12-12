@@ -51,3 +51,9 @@ for (const group of document.querySelectorAll("[data-article-pairs]")) {
     item.querySelector("input").focus();
   });
 }
+
+for (const form of document.querySelectorAll("[data-delete-article]")) {
+  form.addEventListener("submit", (event) => {
+    if (!window.confirm("Excluir este artigo do site? Essa ação não pode ser desfeita pelo painel.")) event.preventDefault();
+  });
+}

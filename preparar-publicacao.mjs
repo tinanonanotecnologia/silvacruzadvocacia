@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { gerarBlog } from "./blog/gerar.mjs";
+import { gerarBlog, renderizarSitemap } from "./blog/gerar.mjs";
 
 const [argument] = process.argv.slice(2);
 let origin;
@@ -43,17 +43,7 @@ if (origin) {
 
   const blog = await gerarBlog(html, origin, publicDirectory);
 
-  await writeFile(new URL("sitemap.xml", publicDirectory), [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    `  <url><loc>${pageUrl}</loc></url>`,
-    ...blog.paginas.map(({ rota, imagem }) => {
-      const capa = imagem ? `<image:image><image:loc>${origin}${imagem}</image:loc></image:image>` : "";
-      return `  <url><loc>${origin}${rota}</loc>${capa}</url>`;
-    }),
-    "</urlset>",
-    "",
-  ].join("\n"), "utf8");
+  await writeFile(new URL("sitemap.xml", publicDirectory), renderizarSitemap(origin, blog.paginas), "utf8");
   await writeFile(homepage, blog.html.replace(markers, metadata), "utf8");
   await writeFile(new URL("robots.txt", publicDirectory), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, "utf8");
   console.log(`Metadados e arquivos de busca preparados para ${pageUrl}`);

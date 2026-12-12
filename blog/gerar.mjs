@@ -62,7 +62,7 @@ function carrossel(artigos) {
   </section>`;
 }
 
-function pagina({ origin, titulo, tituloBusca, descricao, rota, artigo, corpo, topo, rodape }) {
+function pagina({ origin, titulo, tituloBusca, descricao, rota, artigo, corpo, topo, rodape, artigosDoBlog }) {
   const url = origin + rota;
   const imagem = artigo ? {
     url: origin + caminhoCapa(artigo),
@@ -109,7 +109,7 @@ function pagina({ origin, titulo, tituloBusca, descricao, rota, artigo, corpo, t
         url,
         inLanguage: "pt-BR",
         publisher: empresa,
-        blogPost: artigos.map((item) => ({ "@type": "BlogPosting", headline: item.titulo, url: origin + caminho(item) })),
+        blogPost: artigosDoBlog.map((item) => ({ "@type": "BlogPosting", headline: item.titulo, url: origin + caminho(item) })),
       },
     ],
   };
@@ -221,7 +221,7 @@ function paginaArtigo(artigo, porSlug) {
   <section class="section blog-index" aria-labelledby="relacionados">
     <div class="container">
       <h2 id="relacionados">Continue lendo</h2>
-      <ul class="blog-grid blog-related">${artigo.relacionados.map((slug) => card(porSlug.get(slug))).join("")}</ul>
+      <ul class="blog-grid blog-related">${artigo.relacionados.filter((slug) => porSlug.has(slug)).map((slug) => card(porSlug.get(slug))).join("")}</ul>
       <a class="button button-plain" href="${caminhoLista}">Ver todos os artigos <span aria-hidden="true">→</span></a>
     </div>
   </section>`;
@@ -262,11 +262,11 @@ export function renderizarBlog(html, origin, artigos) {
     })),
   ];
   return {
-    html: html.replace(marcadores, () => `${inicio}\n  ${carrossel(artigos)}\n  ${fim}`),
+    html: html.replace(marcadores, () => `${inicio}\n  ${artigos.length ? carrossel(artigos) : ""}\n  ${fim}`),
     paginas: paginas.map((config) => ({
       rota: config.rota,
       imagem: config.artigo && caminhoCapa(config.artigo),
-      html: pagina({ ...config, ...layout }),
+      html: pagina({ ...config, ...layout, artigosDoBlog: artigos }),
     })),
   };
 }
@@ -282,4 +282,18 @@ export async function gerarBlog(html, origin, publicDirectory) {
     await writeFile(new URL("index.html", diretorio), html, "utf8");
   }));
   return blog;
+}
+
+export function renderizarSitemap(origin, paginas) {
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    `  <url><loc>${origin}/</loc></url>`,
+    ...paginas.map(({ rota, imagem }) => {
+      const capa = imagem ? `<image:image><image:loc>${origin}${imagem}</image:loc></image:image>` : "";
+      return `  <url><loc>${origin}${rota}</loc>${capa}</url>`;
+    }),
+    "</urlset>",
+    "",
+  ].join("\n");
 }
