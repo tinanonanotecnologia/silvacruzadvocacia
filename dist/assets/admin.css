@@ -3,6 +3,11 @@
 .admin-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.2rem; border-bottom:1px solid #777e88; }
 .admin-header img { width:min(42vw,13rem); filter:url("marca-transparencia.svg#horizontal"); }
 .admin-main { padding-block:1.75rem 4rem; }
+.admin-main--login { max-width:28rem; }
+.admin-main--login h1,.admin-main--login #login h2 { text-align:center; }
+.admin-main--login h1 { font-size:clamp(1.7rem,5vw,2.25rem); }
+.admin-main--login #login h2 { font-size:clamp(1.45rem,4vw,1.8rem); }
+.admin-main--login .admin-actions { justify-content:center; }
 .admin nav { display:flex; flex-wrap:wrap; gap:.7rem 1.4rem; margin-block:1.2rem; }
 .admin nav a { text-decoration:underline; text-underline-offset:.25em; }
 .admin-panel { margin-top:1.25rem; padding:clamp(1rem,4vw,2rem); }
