@@ -1,0 +1,16 @@
+.admin { min-height:100vh; background:#111315 var(--texture); color:#f3f4f6; }
+.admin-header,.admin-main { width:min(100% - 2rem, 64rem); margin-inline:auto; }
+.admin-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.2rem; border-bottom:1px solid #777e88; }
+.admin-header img { width:min(42vw,13rem); filter:url("marca-transparencia.svg#horizontal"); }
+.admin-main { padding-block:1.75rem 4rem; }
+.admin nav { display:flex; flex-wrap:wrap; gap:.7rem 1.4rem; margin-block:1.2rem; }
+.admin nav a { text-decoration:underline; text-underline-offset:.25em; }
+.admin-panel { margin-top:1.25rem; padding:clamp(1rem,4vw,2rem); }
+.admin-panel h2,.admin-panel p { margin-bottom:.8rem; }
+.admin details { border-top:1px solid #717781; padding-block:.7rem; }
+.admin summary { cursor:pointer; }
+.admin form { display:grid; gap:.75rem; margin-top:.7rem; }
+.admin label { display:grid; gap:.35rem; }
+.admin :is(input,textarea) { width:100%; background:#111315; color:#f3f4f6; border:1px solid #777e88; border-radius:.3rem; padding:.65rem; font:inherit; }
+.admin button { justify-self:start; cursor:pointer; }
+.admin [role=alert],.admin [role=status] { margin-block:1rem; padding:.8rem; border:1px solid #9da4af; border-radius:.3rem; }

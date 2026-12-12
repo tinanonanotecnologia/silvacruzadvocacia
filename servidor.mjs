@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { painel } from './lib/admin.mjs';
 import contato, { tamanhoMaximo } from './api/contato.mjs';
 
 const site = express();
@@ -22,6 +23,8 @@ site.all('/api/contato', express.raw({ type: '*/*', limit: tamanhoMaximo, inflat
   res.status(resposta.status).set(Object.fromEntries(resposta.headers));
   res.send(Buffer.from(await resposta.arrayBuffer()));
 });
+
+site.use(painel);
 
 site.use(express.static(diretorioPublico, { dotfiles: 'deny' }));
 

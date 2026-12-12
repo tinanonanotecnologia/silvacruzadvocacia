@@ -39,7 +39,7 @@ function card(artigo) {
   </li>`;
 }
 
-function carrossel() {
+function carrossel(artigos) {
   return `<section class="section blog-section" id="blog" aria-labelledby="titulo-blog" tabindex="-1">
     <div class="container">
       <div class="blog-heading">
@@ -156,7 +156,7 @@ function pagina({ origin, titulo, tituloBusca, descricao, rota, artigo, corpo, t
 `;
 }
 
-function paginaIndice() {
+function paginaIndice(artigos) {
   return `<header class="container blog-cover">
     <div>
       <p class="blog-label">${marca}</p>
@@ -226,7 +226,7 @@ function paginaArtigo(artigo, porSlug) {
   </section>`;
 }
 
-export async function gerarBlog(html, origin, publicDirectory) {
+export function renderizarBlog(html, origin, artigos) {
   const porSlug = new Map(artigos.map((artigo) => [artigo.slug, artigo]));
   const marcadores = /<!-- inicio-carrossel-blog -->[\s\S]*?<!-- fim-carrossel-blog -->/g;
   if ([...html.matchAll(marcadores)].length !== 1) throw new Error("O index.html precisa de um bloco para o carrossel do blog.");
@@ -249,7 +249,7 @@ export async function gerarBlog(html, origin, publicDirectory) {
       tituloBusca: "Blog de advocacia em Belém e região",
       descricao: descricaoBlog,
       rota: caminhoBlog,
-      corpo: paginaIndice(),
+      corpo: paginaIndice(artigos),
     },
     ...artigos.map((artigo) => ({
       titulo: artigo.titulo,
@@ -260,17 +260,25 @@ export async function gerarBlog(html, origin, publicDirectory) {
       corpo: paginaArtigo(artigo, porSlug),
     })),
   ];
+  return {
+    html: html.replace(marcadores, () => `${inicio}\n  ${carrossel(artigos)}\n  ${fim}`),
+    paginas: paginas.map((config) => ({
+      rota: config.rota,
+      imagem: config.artigo && caminhoCapa(config.artigo),
+      html: pagina({ ...config, ...layout }),
+    })),
+  };
+}
+
+export async function gerarBlog(html, origin, publicDirectory) {
+  const blog = renderizarBlog(html, origin, artigos);
   await Promise.all(artigos.flatMap((artigo) => [false, true].map((miniatura) =>
     access(new URL("." + caminhoCapa(artigo, miniatura), publicDirectory)),
   )));
-  await Promise.all(paginas.map(async (config) => {
-    const diretorio = new URL("." + config.rota, publicDirectory);
+  await Promise.all(blog.paginas.map(async ({ rota, html }) => {
+    const diretorio = new URL("." + rota, publicDirectory);
     await mkdir(diretorio, { recursive: true });
-    await writeFile(new URL("index.html", diretorio), pagina({ ...config, ...layout }), "utf8");
+    await writeFile(new URL("index.html", diretorio), html, "utf8");
   }));
-
-  return {
-    html: html.replace(marcadores, () => `${inicio}\n  ${carrossel()}\n  ${fim}`),
-    paginas: paginas.map(({ rota, artigo }) => ({ rota, imagem: artigo && caminhoCapa(artigo) })),
-  };
+  return blog;
 }
