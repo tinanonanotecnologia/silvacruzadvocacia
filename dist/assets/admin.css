@@ -17,3 +17,7 @@
 
 .admin select { width:100%; background:#111315; color:#f3f4f6; border:1px solid #777e88; border-radius:.3rem; padding:.65rem; font:inherit; }
 .admin-cover { width:min(100%,20rem); aspect-ratio:16/9; object-fit:cover; border-radius:.5rem; margin-top:.7rem; }
+
+.admin-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.admin-article-section { display:grid; gap:.6rem; border:1px solid #777e88; border-radius:.3rem; padding:.75rem; margin:0 0 .75rem; min-width:0; }
+.admin-article-section legend { padding-inline:.35rem; }
