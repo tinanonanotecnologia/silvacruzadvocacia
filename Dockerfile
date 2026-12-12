@@ -15,6 +15,9 @@ COPY blog ./blog
 COPY dist ./dist
 RUN node preparar-publicacao.mjs "$SITE_ORIGIN"
 
+RUN install -d -m 0700 -o node -g node /app/admin-data && touch /app/admin-data/.keep
+ENV ADMIN_DATA_DIR=/app/admin-data
+
 USER node
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/', { signal: AbortSignal.timeout(3500) }).then(response => process.exit(response.ok ? 0 : 1), () => process.exit(1));"]
