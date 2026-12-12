@@ -152,7 +152,12 @@
 .institutional-tablist .line-icon { --icon-size: 1.2rem; }
 .institutional-tablist button[aria-selected="true"] .line-icon { filter: brightness(.15); }
 .hero-photo { overflow: hidden; }
-.hero-photo .hero-slide { position: absolute; inset: 0; opacity: 0; }
+.hero-photo .hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: brightness(1.06) saturate(1.12);
+}
 .hero-photo .hero-slide:first-child { opacity: 1; }
 .hero-photo .hero-slide--fachada-projeto { object-position: center 18%; }
 .hero-photo .hero-slide--equipe-interna { object-position: center 27%; }
@@ -165,9 +170,10 @@
 }
 
 @keyframes hero-slide-fade {
-  0%, 28.5% { opacity: 1; }
-  33.333%, 95.2% { opacity: 0; }
-  100% { opacity: 1; }
+  0%, 100% { opacity: 1; transform: scale(1.009); }
+  28.5% { opacity: 1; transform: scale(1.043); }
+  33.333%, 94% { opacity: 0; transform: scale(1.049); }
+  95.2% { opacity: 0; transform: scale(1.003); }
 }
 
 @media (max-width: 43rem) {
