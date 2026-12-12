@@ -227,7 +227,23 @@ function paginaArtigo(artigo, porSlug) {
   </section>`;
 }
 
-export function renderizarBlog(html, origin, artigos) {
+const tagManagerHead = `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+var first=d.getElementsByTagName(s)[0],tag=d.createElement(s),layer=l!=="dataLayer"?"&l="+l:"";
+tag.async=true;tag.src="https://www.googletagmanager.com/gtm.js?id="+i+layer;
+first.parentNode.insertBefore(tag,first);})(window,document,"script","dataLayer","GTM-M7LDTKWS");</script>
+<!-- End Google Tag Manager -->`;
+const tagManagerBody = `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7LDTKWS" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->`;
+
+function incluirTagManager(html) {
+  if (html.includes(tagManagerHead)) return html;
+  return html.replace("<head>", () => "<head>\n" + tagManagerHead)
+    .replace(/<body\b[^>]*>/, (body) => body + "\n" + tagManagerBody);
+}
+export function renderizarBlog(html, origin, artigos, { previa = false } = {}) {
+  const usarTagManager = !previa && origin === "https://www.silvacruzadvocacia.com.br";
   const porSlug = new Map(artigos.map((artigo) => [artigo.slug, artigo]));
   const marcadores = /<!-- inicio-carrossel-blog -->[\s\S]*?<!-- fim-carrossel-blog -->/g;
   if ([...html.matchAll(marcadores)].length !== 1) throw new Error("O index.html precisa de um bloco para o carrossel do blog.");
@@ -261,13 +277,17 @@ export function renderizarBlog(html, origin, artigos) {
       corpo: paginaArtigo(artigo, porSlug),
     })),
   ];
+  const capaDoSite = html.replace(marcadores, () => `${inicio}\n  ${artigos.length ? carrossel(artigos) : ""}\n  ${fim}`);
   return {
-    html: html.replace(marcadores, () => `${inicio}\n  ${artigos.length ? carrossel(artigos) : ""}\n  ${fim}`),
-    paginas: paginas.map((config) => ({
-      rota: config.rota,
-      imagem: config.artigo && caminhoCapa(config.artigo),
-      html: pagina({ ...config, ...layout, artigosDoBlog: artigos }),
-    })),
+    html: usarTagManager ? incluirTagManager(capaDoSite) : capaDoSite,
+    paginas: paginas.map((config) => {
+      const conteudo = pagina({ ...config, ...layout, artigosDoBlog: artigos });
+      return {
+        rota: config.rota,
+        imagem: config.artigo && caminhoCapa(config.artigo),
+        html: usarTagManager ? incluirTagManager(conteudo) : conteudo,
+      };
+    }),
   };
 }
 
