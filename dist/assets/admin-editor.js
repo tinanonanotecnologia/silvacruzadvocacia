@@ -3,20 +3,39 @@ for (const group of document.querySelectorAll("[data-article-sections]")) {
   const add = group.querySelector("[data-add-section]");
   const count = group.querySelector('[name="secoes"]');
   const template = group.querySelector("template");
-  add.disabled = Number(count.value) >= 16;
+
+  function syncSections() {
+    const sections = Array.from(list.children);
+    count.value = sections.length;
+    add.disabled = sections.length >= 16;
+    sections.forEach((block, index) => {
+      block.querySelector("legend").textContent = "Seção " + (index + 1);
+      block.querySelector('input[type="text"]').name = "titulo-" + index;
+      block.querySelector("textarea").name = "texto-" + index;
+      block.querySelector('input[type="hidden"]').name = "origem-" + index;
+      block.querySelector("[data-remove-section]").disabled = sections.length === 1;
+    });
+  }
+
   add.addEventListener("click", () => {
-    const index = Number(count.value);
-    if (index >= 16) return;
+    if (list.childElementCount >= 16) return;
     const block = template.content.firstElementChild.cloneNode(true);
-    block.querySelector("legend").textContent = "Seção " + (index + 1);
-    const title = block.querySelector("input");
-    title.name = "titulo-" + index;
-    block.querySelector("textarea").name = "texto-" + index;
     list.append(block);
-    count.value = index + 1;
-    add.disabled = index + 1 >= 16;
-    title.focus();
+    syncSections();
+    block.querySelector('input[type="text"]').focus();
   });
+
+  list.addEventListener("click", (event) => {
+    const remove = event.target.closest("[data-remove-section]");
+    if (!remove || list.childElementCount <= 1) return;
+    const block = remove.closest("fieldset");
+    const neighbor = block.nextElementSibling ?? block.previousElementSibling;
+    block.remove();
+    syncSections();
+    neighbor.querySelector('input[type="text"]').focus();
+  });
+
+  syncSections();
 }
 
 for (const group of document.querySelectorAll("[data-article-pairs]")) {
