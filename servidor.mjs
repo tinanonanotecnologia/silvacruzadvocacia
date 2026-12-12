@@ -13,6 +13,13 @@ const diretorioPublico = fileURLToPath(new URL('./dist/', import.meta.url));
 site.disable('x-powered-by');
 site.enable('case sensitive routing');
 
+site.use((req, res, next) => {
+  if ((req.method === 'GET' || req.method === 'HEAD') && /^\/{2,}bio\/?$/.test(req.path)) {
+    return res.redirect(308, '/bio/');
+  }
+  return next();
+});
+
 site.all('/api/contato', express.raw({ type: '*/*', limit: tamanhoMaximo, inflate: false }), async (req, res) => {
   const request = new Request(urlContato, {
     method: req.method,
