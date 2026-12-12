@@ -82,16 +82,24 @@ async function reduzirCapa(arquivo, limite) {
   }
 }
 
-for (const input of document.querySelectorAll('form input[type="file"][name="capa"]')) {
+for (const input of document.querySelectorAll('form input[type="file"][name="capa"], form input[type="file"][name="foto"]')) {
   const form = input.form;
   const status = input.parentElement.querySelector("[data-cover-status]");
   const limiteCapa = 380 * 1024;
+  const miniatura = input.closest("details")?.querySelector("[data-member-photo]");
+  const original = miniatura?.src;
+  let fotoLocal;
   let revisao = 0;
   let preparando = false;
 
   input.addEventListener("change", async () => {
     const atual = ++revisao;
     const arquivo = input.files[0];
+    if (miniatura) {
+      if (fotoLocal) URL.revokeObjectURL(fotoLocal);
+      fotoLocal = arquivo ? URL.createObjectURL(arquivo) : undefined;
+      miniatura.src = fotoLocal ?? original;
+    }
     input.setCustomValidity("");
     preparando = Boolean(arquivo && arquivo.size > limiteCapa);
     status.textContent = preparando ? "Preparando a foto…" : "";
@@ -128,7 +136,7 @@ for (const input of document.querySelectorAll('form input[type="file"][name="cap
     }
     if (bytes > 1000 * 1024) {
       event.preventDefault();
-      status.textContent = "O artigo excede o limite de envio. Reduza o tamanho dos textos ou selecione uma capa menor.";
+      status.textContent = "O formulário excede o limite de envio. Reduza o tamanho dos textos ou selecione uma imagem menor.";
     }
   });
 }

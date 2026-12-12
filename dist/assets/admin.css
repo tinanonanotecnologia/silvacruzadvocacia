@@ -161,3 +161,7 @@
   .admin-shortcut { min-height: 0; }
   .admin-detail summary { gap: .55rem; padding-inline: .55rem; }
 }
+
+.admin-member-photo { width: 3.5rem; height: 3.5rem; object-fit: cover; object-position: center top; flex: none; border-radius: .45rem; border: 1px solid var(--admin-line); }
+.admin .admin-restore { display: flex; align-items: center; gap: .55rem; }
+.admin .admin-restore input { width: auto; }
