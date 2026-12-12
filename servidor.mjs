@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { posix } from 'node:path';
 import express from 'express';
 import { painel } from './lib/admin.mjs';
 import contato, { tamanhoMaximo } from './api/contato.mjs';
@@ -27,6 +28,17 @@ site.all('/api/contato', express.raw({ type: '*/*', limit: tamanhoMaximo, inflat
 site.use(painel);
 
 site.use(express.static(diretorioPublico, { dotfiles: 'deny' }));
+
+site.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+
+  const caminho = req.path;
+  const extensao = posix.extname(caminho).toLowerCase();
+  const rotaTecnica = /^\/(?:api|admin|assets|blog-capa|equipe-foto)(?:\/|$)/i.test(caminho);
+  if (caminho === '/' || rotaTecnica || (extensao && extensao !== '.html') || !req.accepts('html')) return next();
+
+  return res.set('Cache-Control', 'no-store').redirect(302, '/');
+});
 
 site.use((erro, _req, res, _next) => {
   res.set('Cache-Control', 'no-store');
