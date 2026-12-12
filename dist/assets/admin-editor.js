@@ -57,3 +57,78 @@ for (const form of document.querySelectorAll("[data-delete-article]")) {
     if (!window.confirm("Excluir este artigo do site? Essa ação não pode ser desfeita pelo painel.")) event.preventDefault();
   });
 }
+
+async function reduzirCapa(arquivo, limite) {
+  const imagem = await createImageBitmap(arquivo);
+  try {
+    const canvas = document.createElement("canvas");
+    const contexto = canvas.getContext("2d");
+    const escala = Math.min(1, 1920 / Math.max(imagem.width, imagem.height));
+    for (let tamanho = escala; tamanho >= escala * 0.25; tamanho *= 0.75) {
+      canvas.width = Math.max(1, Math.round(imagem.width * tamanho));
+      canvas.height = Math.max(1, Math.round(imagem.height * tamanho));
+      contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+      for (const qualidade of [0.9, 0.76, 0.62]) {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", qualidade));
+        if (blob?.size <= limite) {
+          const extensao = blob.type === "image/webp" ? "webp" : "png";
+          return new File([blob], "capa." + extensao, { type: blob.type });
+        }
+      }
+    }
+    throw new Error("Não foi possível reduzir a capa.");
+  } finally {
+    imagem.close();
+  }
+}
+
+for (const input of document.querySelectorAll('form input[type="file"][name="capa"]')) {
+  const form = input.form;
+  const status = input.parentElement.querySelector("[data-cover-status]");
+  const limiteCapa = 380 * 1024;
+  let revisao = 0;
+  let preparando = false;
+
+  input.addEventListener("change", async () => {
+    const atual = ++revisao;
+    const arquivo = input.files[0];
+    input.setCustomValidity("");
+    preparando = Boolean(arquivo && arquivo.size > limiteCapa);
+    status.textContent = preparando ? "Preparando a foto…" : "";
+    if (!preparando) return;
+
+    try {
+      const reduzida = await reduzirCapa(arquivo, limiteCapa);
+      if (atual !== revisao) return;
+      const dados = new DataTransfer();
+      dados.items.add(reduzida);
+      input.files = dados.files;
+      status.textContent = "Foto pronta para prévia e publicação.";
+    } catch {
+      if (atual !== revisao) return;
+      const mensagem = "Não foi possível preparar a foto. Selecione outra imagem JPEG, PNG ou WebP.";
+      input.setCustomValidity(mensagem);
+      status.textContent = mensagem;
+    } finally {
+      if (atual === revisao) preparando = false;
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    if (preparando) {
+      event.preventDefault();
+      status.textContent = "Aguarde a preparação da foto e tente novamente.";
+      return;
+    }
+    const encoder = new TextEncoder();
+    let bytes = 0;
+    for (const [nome, valor] of new FormData(form)) {
+      bytes += 256 + encoder.encode(nome).length;
+      bytes += typeof valor === "string" ? encoder.encode(valor.replace(/\r\n|\r|\n/g, "\r\n")).length : valor.size + encoder.encode(valor.name).length;
+    }
+    if (bytes > 1000 * 1024) {
+      event.preventDefault();
+      status.textContent = "O artigo excede o limite de envio. Reduza o tamanho dos textos ou selecione uma capa menor.";
+    }
+  });
+}
