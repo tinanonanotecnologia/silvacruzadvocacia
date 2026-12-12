@@ -43,6 +43,25 @@
 .office-slideshow .office-slide.is-active { opacity:1; }
 @media(prefers-reduced-motion:reduce) { .office-slideshow .office-slide { transition:none; } }
 
+@media (prefers-reduced-motion: no-preference) {
+  html.office-view-transition { view-transition-name: none; }
+  .office-view-transition .office-slideshow { view-transition-name: office-photo; }
+  .office-view-transition .office-slide { transition: none; }
+  html.office-view-transition::view-transition { pointer-events: none; }
+  ::view-transition-image-pair(office-photo) { overflow: hidden; border-radius: .47rem; }
+  ::view-transition-old(office-photo) { animation: office-photo-out 500ms ease both; }
+  ::view-transition-new(office-photo) { animation: office-photo-in 620ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+@keyframes office-photo-out {
+  to { opacity: 0; }
+}
+
+@keyframes office-photo-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 .founder-message {
   padding:clamp(1.85rem,5vw,4rem);
   background:#171717;
