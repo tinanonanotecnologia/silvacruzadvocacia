@@ -1,9 +1,9 @@
-const CACHE = "silva-cruz-bio-v1";
+const CACHE = "silva-cruz-bio-v2";
 const HOME = "/bio/";
 const SHELL = [HOME, "/bio/app.js", "/bio/manifest.webmanifest", "/bio/icone-180.png", "/bio/icone-192.png", "/bio/icone-512.png"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((url) => new Request(url, { cache: "reload" })))));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
