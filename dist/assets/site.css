@@ -652,3 +652,21 @@ h2 { font-size: clamp(1.84rem, 2.9vw, 2.75rem); letter-spacing: -.02em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
 }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-mask-reveal {
+    animation: text-mask-reveal 680ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@keyframes text-mask-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(.28em);
+  }
+  to {
+    clip-path: inset(-.18em -.12em -.22em -.12em);
+    transform: translateY(0);
+  }
+}

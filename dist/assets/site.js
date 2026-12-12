@@ -141,3 +141,26 @@ document.addEventListener("keydown", (event) => {
   window.addEventListener("hashchange", stop);
   reducedMotion.addEventListener("change", stop);
 })();
+
+(() => {
+  if (!("IntersectionObserver" in window) ||
+      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+  const titles = document.querySelectorAll([
+    "main h1",
+    'main h2[id^="titulo-"]',
+    "main h2.institutional-title",
+    ".blog-index h2",
+    ".blog-prose h2",
+  ].join(","));
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("text-mask-reveal");
+      observer.unobserve(target);
+    }
+  }, { threshold: 0.15 });
+
+  for (const title of titles) observer.observe(title);
+})();
