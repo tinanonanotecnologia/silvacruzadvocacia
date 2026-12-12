@@ -1,0 +1,26 @@
+{
+  "id": "/bio/",
+  "name": "Silva Cruz Advogados",
+  "short_name": "Silva Cruz",
+  "description": "Cartão digital e canais oficiais da Silva Cruz Advogados.",
+  "lang": "pt-BR",
+  "start_url": "/bio/",
+  "scope": "/bio/",
+  "display": "fullscreen",
+  "background_color": "#0b0d10",
+  "theme_color": "#111315",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
