@@ -76,3 +76,68 @@ document.addEventListener("keydown", (event) => {
     blockSiteCopy(event);
   }
 });
+
+(() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.scrollingElement;
+  if (!root) return;
+
+  let frame = 0;
+  let target = 0;
+  let position = 0;
+  let lastY = 0;
+  let previousTime = 0;
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = 0;
+  }
+
+  function step(time) {
+    const elapsed = previousTime ? time - previousTime : 16;
+    previousTime = time;
+    target = Math.max(0, Math.min(target, root.scrollHeight - root.clientHeight));
+    const distance = target - position;
+    const finished = Math.abs(distance) < 1;
+    position = finished ? target : position + distance * (1 - Math.exp(-elapsed / 115));
+    window.scrollTo({ top: position, behavior: "instant" });
+    lastY = window.scrollY;
+    if (finished) stop();
+    else frame = requestAnimationFrame(step);
+  }
+
+  window.addEventListener("wheel", (event) => {
+    if (reducedMotion.matches || event.defaultPrevented || !event.cancelable ||
+        event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY) || document.querySelector("dialog[open]")) return;
+
+    for (const element of event.composedPath()) {
+      if (element === document.body || element === root) break;
+      if (!(element instanceof Element)) continue;
+      if (element.matches("input, textarea, select, [contenteditable], iframe")) return;
+      if (element.scrollHeight > element.clientHeight &&
+          /^(auto|scroll|overlay)$/.test(getComputedStyle(element).overflowY)) return;
+    }
+
+    const max = root.scrollHeight - root.clientHeight;
+    if (max <= 0) return;
+    const current = window.scrollY;
+    if (frame && Math.abs(current - lastY) > 1) stop();
+    if (!frame) position = target = lastY = current;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root.clientHeight : 1;
+    const next = Math.max(0, Math.min(max, target + event.deltaY * unit));
+    if (!frame && next === target) return;
+    target = next;
+    event.preventDefault();
+    if (!frame) frame = requestAnimationFrame(step);
+  }, { passive: false });
+
+  window.addEventListener("scroll", () => {
+    if (frame && Math.abs(window.scrollY - lastY) > 1) stop();
+  }, { passive: true });
+  window.addEventListener("pointerdown", stop, { passive: true });
+  window.addEventListener("keydown", stop);
+  window.addEventListener("hashchange", stop);
+  reducedMotion.addEventListener("change", stop);
+})();

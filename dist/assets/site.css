@@ -39,7 +39,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding-top: calc(var(--header-height) + .95rem); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + .95rem); }
 body { margin: 0; background: var(--graphite); color: var(--ice); font: 400 1rem/1.5 var(--body); }
 img { display: block; width: 100%; height: auto; }
 a { color: inherit; }
