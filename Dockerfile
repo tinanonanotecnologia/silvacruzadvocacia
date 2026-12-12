@@ -17,5 +17,5 @@ RUN node preparar-publicacao.mjs "$SITE_ORIGIN"
 
 USER node
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/').then(response => { if (!response.ok) process.exitCode = 1; }).catch(() => { process.exitCode = 1; });"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/', { signal: AbortSignal.timeout(3500) }).then(response => process.exit(response.ok ? 0 : 1), () => process.exit(1));"]
 CMD ["node", "servidor.mjs"]
