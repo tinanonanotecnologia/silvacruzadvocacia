@@ -1,4 +1,4 @@
-const CACHE = "silva-cruz-bio-v2";
+const CACHE = "silva-cruz-bio-v3";
 const HOME = "/bio/";
 const SHELL = [HOME, "/bio/app.js", "/bio/manifest.webmanifest", "/bio/icone-180.png", "/bio/icone-192.png", "/bio/icone-512.png"];
 

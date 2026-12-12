@@ -19,7 +19,7 @@ function refreshNotice() {
   card.classList.toggle("has-install-notice", !notice.hidden);
   installButton.hidden = !promptEvent;
   copy.textContent = promptEvent
-    ? "Instale o cartão e abra pelo ícone da tela inicial para usar em tela cheia."
+    ? "Instale o cartão e abra pelo ícone da tela inicial, Esses são os contatos oficiais da Silva Cruz Advogados"
     : appleMobile
       ? "No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra pelo ícone do cartão."
       : "No menu do navegador, escolha Instalar aplicativo ou Adicionar à tela inicial. Depois, abra pelo ícone do cartão.";
