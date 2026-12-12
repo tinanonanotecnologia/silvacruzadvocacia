@@ -9,8 +9,8 @@
   <link rel="canonical" href="https://www.silvacruzadvocacia.com.br/galeria/">
   <link rel="icon" href="/assets/logo-original.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site.css?v=22">
-  <link rel="stylesheet" href="/galeria/galeria.css">
-  <script src="/galeria/galeria.js" defer></script>
+  <link rel="stylesheet" href="/galeria/galeria.css?v=2">
+  <script src="/galeria/galeria.js?v=2" defer></script>
 </head>
 <body class="gallery-page">
   <header class="gallery-header">
@@ -27,10 +27,9 @@
       <button type="button" data-gallery-mode="grid" aria-pressed="false">Todas as fotos</button>
     </div>
     <section class="gallery-tour" aria-label="Percurso pela galeria" hidden>
-      <div class="gallery-stage">
-        <a class="gallery-frame" href="/assets/projeto-arquitetonico/fachada-01.webp" tabindex="-1" aria-hidden="true"><img alt="" decoding="async"></a>
-        <a class="gallery-frame" href="/assets/projeto-arquitetonico/fachada-01.webp"><img alt="" decoding="async"></a>
-        <a class="gallery-frame" href="/assets/projeto-arquitetonico/fachada-02.webp" tabindex="-1"><img alt="" decoding="async"></a>
+      <div class="gallery-stage" aria-label="Corredor de fotografias">
+        <div class="gallery-world"></div>
+        <p class="gallery-stage-hint">Role ou arraste para percorrer</p>
       </div>
       <div class="gallery-controls">
         <button type="button" data-gallery-previous aria-label="Foto anterior">←</button>

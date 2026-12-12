@@ -2,9 +2,8 @@ const cards = [...document.querySelectorAll(".gallery-card")];
 const tour = document.querySelector(".gallery-tour");
 const grid = document.querySelector(".gallery-grid");
 const stage = document.querySelector(".gallery-stage");
-const frames = [...document.querySelectorAll(".gallery-frame")];
+const world = stage.querySelector(".gallery-world");
 const toolbar = document.querySelector(".gallery-toolbar");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const viewer = document.querySelector(".gallery-viewer");
 const viewerImage = viewer.querySelector("img");
 const viewerTitle = viewer.querySelector("h2");
@@ -15,6 +14,12 @@ const tourPosition = tour.querySelector(".gallery-position");
 const tourPrevious = tour.querySelector("[data-gallery-previous]");
 const tourNext = tour.querySelector("[data-gallery-next]");
 const photos = cards.map((card) => ({ url: card.href, title: card.querySelector("span").textContent }));
+const spacing = 355;
+const bayDepth = 710;
+const bays = [];
+const frames = [];
+const hallwayStart = 260;
+let focused = false;
 let current = 0;
 let openPhoto = 0;
 let lastOpener;
@@ -30,22 +35,65 @@ function viewMode(mode) {
   });
 }
 
-function showFrame(index) {
-  current = Math.max(0, Math.min(photos.length - 1, index));
-  frames.forEach((frame, offset) => {
-    const index = current + offset - 1;
-    const photo = photos[index];
-    frame.hidden = !photo;
-    if (!photo) return;
-    frame.href = photo.url;
-    frame.dataset.index = index;
-    frame.setAttribute("aria-label", offset === 1 ? "Ampliar " + photo.title : "Ver " + photo.title);
-    frame.removeAttribute("aria-hidden");
-    frame.querySelector("img").src = photo.url;
-    if (!reducedMotion.matches) {
-      frame.classList.remove("is-changing");
-      requestAnimationFrame(() => frame.classList.add("is-changing"));
+function buildHallway() {
+  for (let index = 0; index <= Math.ceil(photos.length * spacing / bayDepth) + 1; index++) {
+    const bay = document.createElement("div");
+    bay.className = "gallery-bay";
+    bay.setAttribute("aria-hidden", "true");
+    bay.style.setProperty("--bay-z", (300 - index * bayDepth) + "px");
+    for (const className of ["gallery-floor", "gallery-ceiling", "gallery-wall gallery-wall--left", "gallery-wall gallery-wall--right"]) {
+      const surface = document.createElement("div");
+      surface.className = className;
+      bay.append(surface);
     }
+    world.append(bay);
+    bays.push(bay);
+  }
+
+  photos.forEach((photo, index) => {
+    const side = index % 2 ? 1 : -1;
+    const frame = document.createElement("a");
+    const image = document.createElement("img");
+    frame.className = "gallery-frame";
+    frame.href = photo.url;
+    frame.setAttribute("aria-label", "Aproximar de " + photo.title);
+    frame.style.setProperty("--frame-x", (side * 246) + "px");
+    frame.style.setProperty("--frame-z", (-hallwayStart - index * spacing) + "px");
+    frame.style.setProperty("--frame-yaw", (-side * 66) + "deg");
+    image.alt = "";
+    image.decoding = "async";
+    frame.append(image);
+    frame.addEventListener("click", (event) => {
+      if (dragged) { event.preventDefault(); return; }
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (focused && index === current) openViewer(event, index);
+      else {
+        event.preventDefault();
+        showFrame(index, true);
+      }
+    });
+    world.append(frame);
+    frames.push(frame);
+  });
+}
+
+function showFrame(index, closeUp = false) {
+  current = Math.max(0, Math.min(photos.length - 1, index));
+  focused = closeUp;
+  const side = current % 2 ? 1 : -1;
+  world.style.setProperty("--depth", (current * spacing + (focused ? 55 : 0)) + "px");
+  world.style.setProperty("--yaw", (focused ? side * 48 : side * 6) + "deg");
+  world.style.setProperty("--camera-x", (focused ? -side * 22 : 0) + "px");
+
+  const currentBay = Math.floor(current * spacing / bayDepth);
+  bays.forEach((bay, index) => { bay.hidden = index < currentBay - 2 || index > currentBay + 8; });
+  frames.forEach((frame, index) => {
+    frame.hidden = index < current - 3 || index > current + 9;
+    frame.tabIndex = index === current ? 0 : -1;
+    if (index === current) frame.setAttribute("aria-current", "true");
+    else frame.removeAttribute("aria-current");
+    frame.setAttribute("aria-label", (focused && index === current ? "Ampliar " : "Aproximar de ") + photos[index].title);
+    if (!frame.hidden && !frame.firstElementChild.hasAttribute("src")) frame.firstElementChild.src = photos[index].url;
   });
   tourPosition.textContent = photos[current].title + " · " + (current + 1) + " de " + photos.length;
   tourPrevious.disabled = current === 0;
@@ -72,15 +120,6 @@ function openViewer(event, index) {
 }
 
 cards.forEach((card, index) => card.addEventListener("click", (event) => openViewer(event, index)));
-frames.forEach((frame) => frame.addEventListener("click", (event) => {
-  if (dragged) { event.preventDefault(); return; }
-  const index = Number(frame.dataset.index);
-  if (index === current) openViewer(event, index);
-  else if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
-    showFrame(index);
-  }
-}));
 toolbar.addEventListener("click", (event) => {
   const button = event.target.closest("[data-gallery-mode]");
   if (button) viewMode(button.dataset.galleryMode);
@@ -130,7 +169,8 @@ stage.addEventListener("pointerup", (event) => {
   setTimeout(() => { dragged = false; }, 300);
 });
 
-if (photos.length) {
+if (photos.length && CSS.supports("transform-style", "preserve-3d")) {
+  buildHallway();
   showFrame(0);
   toolbar.hidden = false;
   viewMode("tour");
