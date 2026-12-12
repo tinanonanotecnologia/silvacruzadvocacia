@@ -1,0 +1,52 @@
+.gallery-page { background:radial-gradient(ellipse at 50% 0%,#282f39 0%,#15181d 39%,#0b0d10 90%); min-height:100vh; }
+.gallery-page [hidden] { display:none !important; }
+.gallery-header,.gallery-main { width:min(100% - 2.5rem,78rem); margin-inline:auto; }
+.gallery-header { min-height:5.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid #717986; }
+.gallery-header .wordmark { width:clamp(9rem,15vw,13rem); }
+.gallery-back { font-size:.85rem; text-underline-offset:.24em; }
+.gallery-main { padding-block:clamp(1.75rem,5vw,4rem) 3rem; }
+.gallery-intro { display:grid; gap:.6rem; margin-bottom:1.6rem; }
+.gallery-intro h1 { font-size:clamp(2rem,5vw,4rem); }
+.gallery-intro p { color:#c3c7cc; }
+.gallery-toolbar,.gallery-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.65rem; }
+.gallery-toolbar { justify-content:flex-start; margin-bottom:1rem; }
+.gallery-page button { cursor:pointer; min-height:2.75rem; border:1px solid #737e8d; background:#181d24; color:#f3f4f6; border-radius:.4rem; padding:.45rem .85rem; }
+.gallery-page button[aria-pressed="true"] { background:linear-gradient(150deg,#f3f4f6,#b0b9c5); color:#111315; }
+.gallery-page button:disabled { opacity:.46; cursor:default; }
+.gallery-stage {
+  isolation:isolate; position:relative; perspective:900px; overflow:hidden; height:clamp(16rem,51vw,33rem);
+  background:radial-gradient(ellipse at 50% 42%,#4b4b46 0%,#252a30 45%,#111315 86%);
+  border:1px solid #5d646d; border-radius:.8rem; touch-action:pan-y; cursor:grab;
+}
+.gallery-stage:active { cursor:grabbing; }
+.gallery-stage::before,.gallery-stage::after {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+}
+.gallery-stage::before { background:linear-gradient(175deg,#0b0d10 4%,transparent 35% 63%,#0b0d1088 91%); }
+.gallery-stage::after { background:repeating-linear-gradient(90deg,transparent 0 12%,#abb7c015 12% 12.15%,transparent 12.15% 25%); transform:rotateX(60deg) translateY(57%); transform-origin:center bottom; }
+.gallery-frame {
+  position:absolute; display:grid; place-items:center; inset:8% 26%; overflow:hidden;
+  background:#101318; border:2px solid #c3c7cc; padding:.4rem; border-radius:.32rem;
+  box-shadow:0 12px 28px #0009; text-decoration:none; transition:transform .35s,opacity .35s;
+}
+.gallery-frame img { width:100%; height:100%; min-height:0; object-fit:contain; }
+.gallery-frame:nth-child(1) { transform:translateX(-83%) translateZ(-105px) rotateY(49deg); opacity:.66; }
+.gallery-frame:nth-child(3) { transform:translateX(83%) translateZ(-105px) rotateY(-49deg); opacity:.66; }
+.gallery-frame:nth-child(2) { z-index:1; }
+.gallery-controls { margin-top:.95rem; flex-wrap:nowrap; }
+.gallery-position { min-width:0; flex:0 1 24rem; text-align:center; color:#dce1e8; font-size:.84rem; }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; list-style:none; padding:0; }
+.gallery-card { display:grid; gap:.65rem; height:100%; padding:.55rem .55rem .8rem; color:#f3f4f6; background:#1b1e23; border:1px solid #5d646d; border-radius:.55rem; text-decoration:none; }
+.gallery-card img { width:100%; aspect-ratio:1.25; object-fit:contain; background:#101318; border-radius:.32rem; }
+.gallery-card span { padding-inline:.2rem; font-size:.84rem; }
+.gallery-card:hover,.gallery-frame:hover { border-color:#fff; }
+.gallery-viewer { width:min(100% - 1rem,67rem); max-height:96dvh; padding:1rem; border:1px solid #7c8593; border-radius:.8rem; background:#111315; color:#f3f4f6; }
+.gallery-viewer::backdrop { background:#08090ce8; }
+.gallery-viewer-header { display:flex; justify-content:space-between; gap:.75rem; align-items:center; margin-bottom:.55rem; }
+.gallery-viewer-header h2 { font-size:clamp(1rem,4vw,1.5rem); }
+.gallery-viewer > img { width:100%; height:65dvh; object-fit:contain; background:#0b0d10; }
+@media(max-width:740px) { .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; } .gallery-frame { inset:10% 15%; } .gallery-frame:nth-child(1) { transform:translateX(-76%) translateZ(-100px) rotateY(44deg); } .gallery-frame:nth-child(3) { transform:translateX(76%) translateZ(-100px) rotateY(-44deg); } }
+@media(prefers-reduced-motion:no-preference) {
+  .gallery-frame.is-changing img { animation:gallery-photo-in .42s ease both; }
+  @keyframes gallery-photo-in { from { opacity:.35; transform:scale(.98); } to { opacity:1; transform:scale(1); } }
+}
