@@ -1,4 +1,4 @@
-import { setupGallery } from "/galeria/galeria.js?v=5";
+import { setupGallery } from "/galeria/galeria.js?v=8";
 
 const host = document.querySelector(".office-gallery");
 

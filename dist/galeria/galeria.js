@@ -3,6 +3,7 @@ export function setupGallery(root, host = null) {
   const tour = root.querySelector(".gallery-tour");
   const grid = root.querySelector(".gallery-grid");
   const stage = root.querySelector(".gallery-stage");
+  const cardHint = host && stage.querySelector(".gallery-stage-hint");
   const world = stage.querySelector(".gallery-world");
   const toolbar = root.querySelector(".gallery-toolbar");
   const viewer = root.querySelector(".gallery-viewer");
@@ -180,6 +181,7 @@ export function setupGallery(root, host = null) {
 
   function moveTo(index, settle = false) {
     target = clamp(index, 0, photos.length - 1);
+    if (cardHint && !cardHint.hidden && target !== position) cardHint.hidden = true;
     if (reducedMotion.matches) {
       position = Math.round(target);
       yaw = position % 2 ? 6 : -6;
