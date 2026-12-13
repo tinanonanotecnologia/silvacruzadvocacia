@@ -136,4 +136,4 @@ html:has(.gallery-viewer[open]) { overflow:hidden; }
 .gallery-main .gallery-controls button { pointer-events:auto; }
 .gallery-main .gallery-tour .gallery-position { flex:0 1 auto; padding:.35rem .65rem; border-radius:.4rem; background:#101318dc; }
 .gallery-main .gallery-stage-hint { bottom:4rem; }
-.gallery-main .gallery-grid { height:100%; overflow:auto; margin:0; padding:4.3rem 1rem 1rem; }
+.gallery-main .gallery-grid { height:100%; overflow:auto; margin:0; padding:1rem; }

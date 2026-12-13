@@ -417,8 +417,11 @@ export function setupGallery(root, host = null) {
       new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(stage);
       tour.hidden = false;
     } else {
-      toolbar.hidden = false;
-      viewMode("tour");
+      const mobile = matchMedia("(max-width: 740px), (hover: none) and (max-height: 520px)");
+      const adapt = () => { if (!viewer.open) viewMode(mobile.matches ? "grid" : "tour"); };
+      adapt();
+      mobile.addEventListener("change", adapt);
+      viewer.addEventListener("close", adapt);
     }
   }
 }
