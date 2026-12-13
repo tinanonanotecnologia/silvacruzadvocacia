@@ -48,7 +48,8 @@
 .office-gallery img { aspect-ratio:auto; object-position:center; }
 .office-gallery .office-gallery-cover img { height:100%; object-fit:contain; }
 .office-gallery .gallery-stage { width:100%; height:100%; border:0; border-radius:0; perspective:500px; }
-.office-gallery .gallery-stage-hint { display:none; }
+.office-gallery .gallery-stage-hint { display:block; bottom:3.35rem; line-height:1.25; text-wrap:balance; }
+@container (max-width:23rem) { .office-gallery .gallery-stage-hint { bottom:2.65rem; } }
 .office-gallery .gallery-controls {
   position:absolute; inset:auto 0 0; padding:1.3rem .65rem .55rem; margin:0; justify-content:space-between;
   gap:.35rem; background:linear-gradient(transparent,#090c11de); pointer-events:none;
