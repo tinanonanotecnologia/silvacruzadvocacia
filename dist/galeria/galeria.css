@@ -1,4 +1,4 @@
-html:has(.gallery-page) { scrollbar-gutter:stable; }
+
 html:has(.gallery-viewer[open]) { overflow:hidden; }
 .gallery-page { background:radial-gradient(ellipse at 50% 0%,#282f39 0%,#15181d 39%,#0b0d10 90%); min-height:100vh; }
 .gallery-page [hidden] { display:none !important; }
@@ -12,9 +12,9 @@ html:has(.gallery-viewer[open]) { overflow:hidden; }
 .gallery-intro p { color:#c3c7cc; }
 .gallery-toolbar,.gallery-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.65rem; }
 .gallery-toolbar { justify-content:flex-start; margin-bottom:1rem; }
-:is(.gallery-page,.gallery-viewer,.gallery-tour) button { cursor:pointer; min-height:2.75rem; border:1px solid #737e8d; background:#181d24; color:#f3f4f6; border-radius:.4rem; padding:.45rem .85rem; }
+:is(.gallery-toolbar,.gallery-viewer,.gallery-tour) button { cursor:pointer; min-height:2.75rem; border:1px solid #737e8d; background:#181d24; color:#f3f4f6; border-radius:.4rem; padding:.45rem .85rem; }
 .gallery-page button[aria-pressed="true"] { background:linear-gradient(150deg,#f3f4f6,#b0b9c5); color:#111315; }
-:is(.gallery-page,.gallery-viewer,.gallery-tour) button:disabled { opacity:.46; cursor:default; }
+:is(.gallery-toolbar,.gallery-viewer,.gallery-tour) button:disabled { opacity:.46; cursor:default; }
 .gallery-stage {
   isolation:isolate; position:relative; perspective:clamp(21rem,65vw,54rem); perspective-origin:50% 48%;
   overflow:hidden; height:clamp(19rem,calc(100svh - 24rem),38rem); touch-action:pan-y; cursor:grab;
@@ -125,3 +125,15 @@ html:has(.gallery-viewer[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:reduce) {
   .gallery-viewer::before,.gallery-viewer-header,.gallery-viewer .gallery-controls { transition:none; }
 }
+
+.gallery-page { height:100dvh; min-height:0; display:flex; flex-direction:column; }
+.gallery-page .site-header { flex:none; margin-bottom:0; }
+.gallery-main { position:relative; flex:1; min-height:0; width:100%; padding:0; }
+.gallery-main .gallery-tour,.gallery-main .gallery-stage { height:100%; }
+.gallery-main .gallery-stage { border-radius:0; }
+.gallery-main .gallery-toolbar { position:absolute; z-index:2; top:.65rem; right:.75rem; margin:0; }
+.gallery-main .gallery-tour > .gallery-controls { position:absolute; inset:auto 0 .6rem; margin:0; pointer-events:none; }
+.gallery-main .gallery-controls button { pointer-events:auto; }
+.gallery-main .gallery-tour .gallery-position { flex:0 1 auto; padding:.35rem .65rem; border-radius:.4rem; background:#101318dc; }
+.gallery-main .gallery-stage-hint { bottom:4rem; }
+.gallery-main .gallery-grid { height:100%; overflow:auto; margin:0; padding:4.3rem 1rem 1rem; }

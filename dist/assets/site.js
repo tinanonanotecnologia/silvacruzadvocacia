@@ -14,7 +14,10 @@ function markCurrentSection() {
   const section = fragment.startsWith("#servico-") ? "#servicos" : fragment;
   const blog = location.pathname.startsWith("/blog/");
   sections.forEach((link) => {
-    if (blog && link.pathname === "/blog/") {
+    if (location.pathname === "/galeria/") {
+      if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    } else if (blog && link.pathname === "/blog/") {
       link.setAttribute("aria-current", location.pathname === "/blog/" ? "page" : "true");
     } else if (!blog && link.hash === section) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");

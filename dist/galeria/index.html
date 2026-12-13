@@ -9,19 +9,37 @@
   <link rel="canonical" href="https://www.silvacruzadvocacia.com.br/galeria/">
   <link rel="icon" href="/assets/logo-original.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site.css?v=22">
-  <link rel="stylesheet" href="/galeria/galeria.css?v=5">
+  <link rel="stylesheet" href="/galeria/galeria.css?v=6">
   <script type="module" src="/galeria/galeria.js?v=5"></script>
+  <script defer src="/assets/site.js?v=9"></script>
 </head>
 <body class="gallery-page">
-  <header class="gallery-header">
-    <a class="wordmark" href="/"><img src="/assets/marca-horizontal.png" width="370" height="102" alt="Silva Cruz Advogados"></a>
-    <a class="gallery-back" href="/">Voltar ao site</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/#inicio">
+        <img src="/assets/marca-horizontal.png" width="370" height="102" alt="Silva Cruz Advogados, início">
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"></span> Menu
+      </button>
+      <nav class="navigation" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="/#inicio">Início</a></li>
+          <li><a href="/#escritorio">O Escritório</a></li>
+          <li><a href="/#atuacao">Áreas de Atuação</a></li>
+          <li><a href="/#equipe">Equipe</a></li>
+          <li><a href="/#servicos">Serviços</a></li>
+          <li><a href="/galeria/" aria-current="page">Galeria</a></li>
+          <li><a href="/#blog">Blog</a></li>
+          <li><a href="/#contato">Contato</a></li>
+          <li class="mobile-contact"><a class="button button-plain" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">Fale com um advogado</a></li>
+        </ul>
+      </nav>
+      <a class="button button-plain header-contact" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">Fale com um advogado</a>
+    </div>
   </header>
   <main class="gallery-main">
-    <div class="gallery-intro">
-      <h1>Galeria do escritório</h1>
-      <p>Projeto arquitetônico da Silva Cruz Advogados em Ananindeua.</p>
-    </div>
+    <h1 class="carousel-help">Galeria do escritório</h1>
     <div class="gallery-toolbar" hidden>
       <button type="button" data-gallery-mode="tour" aria-pressed="true">Percurso</button>
       <button type="button" data-gallery-mode="grid" aria-pressed="false">Todas as fotos</button>
