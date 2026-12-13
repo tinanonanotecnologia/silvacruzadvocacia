@@ -29,10 +29,8 @@ html:has(.gallery-viewer[open]) { overflow:hidden; }
 .gallery-world {
   position:absolute; left:50%; top:48%; width:0; height:0; transform-style:preserve-3d;
   transform:scale(var(--hall-scale,1)) rotateY(var(--yaw,0deg));
-  transition:transform .7s cubic-bezier(.2,.78,.25,1);
 }
 /* Keep the parent in front of the camera for hit testing throughout the hallway. */
-.gallery-bay,.gallery-frame { transition:inherit; }
 .gallery-bay { position:absolute; inset:0; transform-style:preserve-3d; transform:translateZ(calc(var(--bay-z) + var(--depth))); pointer-events:none; }
 .gallery-bay > div { position:absolute; left:0; top:0; transform-origin:center; }
 .gallery-floor,.gallery-ceiling {
@@ -49,6 +47,18 @@ html:has(.gallery-viewer[open]) { overflow:hidden; }
 }
 .gallery-wall--left { transform:translateX(-275px) rotateY(90deg); }
 .gallery-wall--right { transform:translateX(275px) rotateY(-90deg); }
+.gallery-end-wall {
+  position:absolute; width:552px; height:412px; margin:-206px 0 0 -276px;
+  display:grid; place-items:center; pointer-events:none;
+  transform:translateZ(max(var(--far-z),var(--end-z) + var(--depth)));
+  background:radial-gradient(ellipse at 50% 10%,#495566,#2d3642 62%,#1b222b);
+  box-shadow:inset 0 -10px #101419,inset 0 10px #101419,inset 0 0 52px #090e1580;
+}
+.gallery-end-wall img {
+  width:72%; height:auto;
+  filter:url("/assets/marca-transparencia.svg#vertical");
+  mask:url("/assets/mascara-marca-vertical.webp") center / 100% 100% no-repeat;
+}
 .gallery-frame {
   position:absolute; display:grid; grid-template:100% / 100%; place-items:center; width:190px; height:168px; margin:-84px 0 0 -95px;
   overflow:hidden; background:#12171c; border:3px solid #bcc5d2; padding:.3rem; border-radius:.18rem;
@@ -113,5 +123,5 @@ html:has(.gallery-viewer[open]) { overflow:hidden; }
   .gallery-world { --hall-scale:.67; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .gallery-world,.gallery-viewer::before,.gallery-viewer-header,.gallery-viewer .gallery-controls { transition:none; }
+  .gallery-viewer::before,.gallery-viewer-header,.gallery-viewer .gallery-controls { transition:none; }
 }
