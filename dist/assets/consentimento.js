@@ -23,6 +23,14 @@
   loader.src = "https://www.googletagmanager.com/gtm.js?id=GTM-52MTJ2L8";
   document.head.append(loader);
 
+  let analyticsStarted = false;
+  function startAnalyticsIfAllowed() {
+    if (!choice?.analytics || analyticsStarted) return;
+    analyticsStarted = true;
+    gtag("config", "G-VEWPHLW8WM");
+  }
+  startAnalyticsIfAllowed();
+
   document.addEventListener("DOMContentLoaded", () => {
     const host = document.createElement("div");
     document.body.append(host);
@@ -65,6 +73,7 @@
     function save(analytics, ads) {
       choice = { analytics, ads };
       gtag("consent", "update", signals(choice));
+      startAnalyticsIfAllowed();
       try { localStorage.setItem(key, JSON.stringify(choice)); } catch {}
       close();
 
@@ -78,6 +87,7 @@
       if (event.key !== key && event.key !== null) return;
       choice = read();
       gtag("consent", "update", choice ? signals(choice) : denied);
+      startAnalyticsIfAllowed();
       if (choice) close(); else show(false);
     });
     if (choice) close(); else show(false);
