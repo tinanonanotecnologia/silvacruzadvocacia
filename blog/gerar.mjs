@@ -227,22 +227,11 @@ function paginaArtigo(artigo, porSlug) {
   </section>`;
 }
 
-const tagManagerHead = `<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52MTJ2L8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-</script>
-<!-- End Google Tag Manager -->`;
-const tagManagerBody = `<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52MTJ2L8" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->`;
+const tagManagerHead = '<script src="/assets/consentimento.js"></script>';
 
 export function incluirTagManager(html) {
   if (html.includes(tagManagerHead)) return html;
-  return html.replace("<head>", () => "<head>\n" + tagManagerHead)
-    .replace(/<body\b[^>]*>/, (body) => body + "\n" + tagManagerBody);
+  return html.replace("<head>", "<head>\n" + tagManagerHead);
 }
 export function renderizarBlog(html, origin, artigos, { previa = false } = {}) {
   const usarTagManager = !previa && origin === "https://www.silvacruzadvocacia.com.br";
