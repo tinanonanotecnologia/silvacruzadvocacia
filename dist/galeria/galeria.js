@@ -317,8 +317,8 @@ export function setupGallery(root, host = null) {
     source.focus({ preventScroll: true });
   }
 
+  cards.forEach((card, index) => card.addEventListener("click", (event) => openViewer(event, index)));
   if (!host) {
-    cards.forEach((card, index) => card.addEventListener("click", (event) => openViewer(event, index)));
     toolbar.addEventListener("click", (event) => {
       const button = event.target.closest("[data-gallery-mode]");
       if (button) viewMode(button.dataset.galleryMode);
@@ -417,10 +417,40 @@ export function setupGallery(root, host = null) {
       const fit = (width) => world.style.setProperty("--hall-scale", width / 406);
       fit(host.clientWidth);
       new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(stage);
-      tour.hidden = false;
-    } else {
+      tour.after(grid);
+    }
+    {
       const mobile = matchMedia("(max-width: 740px), (hover: none) and (max-height: 520px)");
-      const adapt = () => { if (!viewer.open) viewMode(mobile.matches ? "grid" : "tour"); };
+      const first = cards.findIndex(card => card.href.endsWith("/reuniao-01.webp"));
+      cards.slice(0, Math.max(0, first)).forEach(card => card.parentElement.style.order = "1");
+      let timer;
+      let touching = false;
+      let visible = false;
+      function schedule() {
+        clearTimeout(timer);
+        if (!mobile.matches || !visible || reducedMotion.matches || touching || document.hidden || viewer.open || grid.contains(document.activeElement)) return;
+        timer = setTimeout(() => {
+          const width = grid.clientWidth;
+          if (!width) return;
+          const next = (Math.round(grid.scrollLeft / width) + 1) % cards.length;
+          grid.scrollTo({ left: next * width, behavior: next ? "smooth" : "instant" });
+          schedule();
+        }, 5000);
+      }
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(grid);
+      grid.addEventListener("scroll", schedule, { passive: true });
+      grid.addEventListener("touchstart", () => { touching = true; schedule(); }, { passive: true });
+      for (const type of ["touchend", "touchcancel"]) grid.addEventListener(type, () => { touching = false; schedule(); });
+      grid.addEventListener("focusin", schedule);
+      grid.addEventListener("focusout", () => queueMicrotask(schedule));
+      document.addEventListener("visibilitychange", schedule);
+      reducedMotion.addEventListener("change", schedule);
+      const adapt = () => {
+        if (viewer.open) return;
+        viewMode(mobile.matches ? "grid" : "tour");
+        if (host) host.querySelector(".office-gallery-expand").hidden = mobile.matches;
+        schedule();
+      };
       adapt();
       mobile.addEventListener("change", adapt);
       viewer.addEventListener("close", adapt);
