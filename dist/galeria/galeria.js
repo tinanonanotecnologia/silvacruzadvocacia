@@ -208,7 +208,7 @@ export function setupGallery(root, host = null) {
     viewerPrint.style.setProperty("--native-width", photo.width + "px");
     // The small image remains visible until the original has loaded.
     viewerPrint.style.backgroundImage = 'url("' + photo.preview + '")';
-    viewerImage.hidden = true;
+    viewerImage.hidden = false;
     viewerImage.src = photo.url;
     viewerImage.alt = photo.title + " — projeto arquitetônico Silva Cruz Advogados";
     viewerTitle.textContent = photo.title;
@@ -217,12 +217,7 @@ export function setupGallery(root, host = null) {
     viewerNext.disabled = index === photos.length - 1;
   }
 
-  viewerImage.addEventListener("load", async () => {
-    // A new selection can interrupt decoding of the previous image.
-    try { await viewerImage.decode(); } catch { return; }
-    viewerImage.hidden = false;
-    viewerPrint.style.backgroundImage = "";
-  });
+  viewerImage.addEventListener("error", () => { viewerImage.hidden = true; });
 
   // Project the enlarged image onto the exact plane of its original frame.
   // Use the untransformed thumbnail dimensions so object-fit margins stay outside the image.
