@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { gerarBlog, renderizarSitemap } from "./blog/gerar.mjs";
+import { gerarBlog, incluirTagManager, renderizarSitemap } from "./blog/gerar.mjs";
 
 const [argument] = process.argv.slice(2);
 let origin;
@@ -40,6 +40,13 @@ if (origin) {
     '  <meta name="twitter:card" content="summary_large_image">',
     "  <!-- fim-metadados-publicacao -->",
   ].join("\n");
+
+  if (origin === "https://www.silvacruzadvocacia.com.br") {
+    for (const pagina of ["bio/index.html", "galeria/index.html"]) {
+      const arquivo = new URL(pagina, publicDirectory);
+      await writeFile(arquivo, incluirTagManager(await readFile(arquivo, "utf8")), "utf8");
+    }
+  }
 
   const blog = await gerarBlog(html, origin, publicDirectory);
 

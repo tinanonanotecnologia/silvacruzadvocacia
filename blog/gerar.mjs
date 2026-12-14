@@ -228,16 +228,18 @@ function paginaArtigo(artigo, porSlug) {
 }
 
 const tagManagerHead = `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});
-var first=d.getElementsByTagName(s)[0],tag=d.createElement(s),layer=l!=="dataLayer"?"&l="+l:"";
-tag.async=true;tag.src="https://www.googletagmanager.com/gtm.js?id="+i+layer;
-first.parentNode.insertBefore(tag,first);})(window,document,"script","dataLayer","GTM-M7LDTKWS");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52MTJ2L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+</script>
 <!-- End Google Tag Manager -->`;
 const tagManagerBody = `<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7LDTKWS" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52MTJ2L8" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->`;
 
-function incluirTagManager(html) {
+export function incluirTagManager(html) {
   if (html.includes(tagManagerHead)) return html;
   return html.replace("<head>", () => "<head>\n" + tagManagerHead)
     .replace(/<body\b[^>]*>/, (body) => body + "\n" + tagManagerBody);
