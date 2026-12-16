@@ -181,26 +181,59 @@
 }
 .institutional-tablist .line-icon { --icon-size: 1.2rem; }
 .institutional-tablist button[aria-selected="true"] .line-icon { filter: brightness(.15); }
-.hero .hero-photo { overflow: hidden; mask-image: none; }
-.hero .hero-photo:empty, .hero-photo::after { display: none; }
-.hero-photo > * { position: absolute; inset: 0; opacity: 0; }
-.hero-photo > :first-child { opacity: 1; }
-.hero-photo .hero-slide { object-fit: contain; object-position: center; aspect-ratio: auto; }
-.hero-frame { overflow: hidden; isolation: isolate; }
-.hero-frame .hero-ambient {
-  position: absolute;
-  inset: -10%;
-  width: 120%;
-  height: 120%;
-  object-fit: cover;
-  filter: blur(32px) brightness(.62);
-  z-index: -1;
+
+.hero {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  background: #101113;
+  min-height: 0;
 }
-.hero-subject { position: absolute; inset: 0; overflow: hidden; container-type: size; }
-.hero-frame:has(.hero-ambient:is([src*="/dc85bb9296cdab70"], [src*="/00a35350ec0a411f"])) {
-  background: #000;
+.hero::before {
+  inset: var(--header-height) 0 0;
+  width: auto;
+  background: url("fundo-silva-cruz.png") center / 100% 100% no-repeat;
 }
-.hero-frame .hero-ambient:is([src*="/dc85bb9296cdab70"], [src*="/00a35350ec0a411f"]) { display: none; }
+.hero::after, .hero-photo::after, .hero .hero-photo:empty { display:none; }
+.hero .hero-grid { display:block; width:100%; max-width:none; }
+.hero .hero-copy { padding: 2rem 3vw 2rem 9.5vw; }
+.hero .hero-copy h1 { font-size:clamp(1.9rem,3.65vw,5rem); line-height:1.11; text-wrap:balance; }
+.hero-actions { margin-top: 2.4vw; gap: 1.4vw; }
+.hero-actions .button { width: 17vw; min-width: 12rem; font-size:clamp(.68rem,.83vw,1rem); min-height:max(2.5rem,3.2vw); }
+.hero .hero-photo {
+  position:relative;
+  inset:auto;
+  width:90%;
+  margin:3vw 0 1.6vw;
+  mask-image:none;
+  isolation:isolate;
+  touch-action:pan-y pinch-zoom;
+}
+.hero-photo > .hero-slide { display:none; }
+.hero-photo > .hero-slide:first-child { display:block; width:68%; aspect-ratio:1; }
+.hero-photo .hero-slide { object-fit:contain; object-position:center; }
+.hero-stack { position:relative; width:68%; aspect-ratio:1; }
+.hero-frame {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(125deg,#777,#fbfbfb 17%,#aaa 27%,#e1dfdc 50%,#878785 71%,#fafafa 89%,#999);
+  box-shadow:0 0 0 1px #151515, inset 0 0 0 1px #eee, inset 0 0 0 3px #565656, 0 12px 23px #000c;
+  opacity:0;
+  transform:translateX(65%) scale(.68);
+  transition:transform .75s cubic-bezier(.22,.72,.22,1),opacity .55s;
+  pointer-events:none;
+}
+.hero-frame::before {
+  content:""; position:absolute; inset:3px;
+  background:conic-gradient(from 45deg,#161616 0.05%,#555 0.12%,#eee 24.9%,#111 25%,#777 25.12%,#fafafa 49.9%,#111 50%,#888 50.12%,#fff 74.9%,#111 75%,#aaa 75.12%,#fff 99.9%);
+  opacity:.55;
+}
+.hero-frame[data-depth="0"] { opacity:1; transform:none; z-index:3; pointer-events:auto; }
+.hero-frame[data-depth="1"] { opacity:1; transform:translateX(30%) scale(.85); z-index:2; }
+.hero-frame[data-depth="2"] { opacity:1; transform:translateX(59%) scale(.74); z-index:1; }
+.hero-subject {
+  position:absolute; inset:3.6%; overflow:hidden; container-type:size;
+  background:#000; box-shadow:0 0 0 2px #181818,0 0 0 3px #555,0 0 0 4px #ddd;
+}
 /* Only the empty black margins of these two studio portraits extend outside the frame. */
 .hero-subject .hero-slide:is([src*="/dc85bb9296cdab70"], [src*="/00a35350ec0a411f"]) {
   position: absolute;
@@ -209,26 +242,27 @@
   width: min(100%, 100cqh);
   height: auto;
   transform: translate(-50%, -57.5%);
-
 }
 .hero-subject .hero-slide[src*="/00a35350ec0a411f"] { transform: translate(-50%, -60.5%); }
-@media (min-width: 43.001rem) {
-  .hero { min-height: calc(var(--header-height) + clamp(23rem, 40vw, 43rem)); }
-  .hero-grid { grid-template-columns: 50% 50%; }
-  .hero .hero-photo {
-    top: calc(var(--header-height) + 2px);
-    left: 25%;
-    mask-image: linear-gradient(90deg, transparent, black 35%);
-  }
-  .hero-subject { left: 34%; }
-  .hero-subject .hero-slide--fachada-projeto {
-    object-position: right center;
-    mask-image: linear-gradient(90deg, transparent max(0%, 100% - 100cqh), black max(11%, 100% - 89cqh));
-  }
-}
+
+.hero-controls { display:flex; align-items:center; justify-content:center; width:68%; margin-top:.9vw; flex-wrap:wrap; }
+.hero-controls button { display:grid; place-items:center; background:none; color:white; border:none; width:26px; height:44px; padding:0; cursor:pointer; }
+.hero-controls button::before { content:""; width:8px; height:8px; border-radius:50%; background:#777; }
+.hero-controls button[aria-current=true]::before, .hero-controls button:hover::before { background:white; }
+.hero-controls .hero-arrow { width:44px; }
+.hero-controls .hero-arrow::before { background:transparent; border:solid white; border-width:0 1px 1px 0; width:13px; height:13px; border-radius:0; transform:rotate(135deg); }
+.hero-controls .hero-arrow:last-child::before { transform:rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .hero-frame { transition:none; } }
 @media (max-width: 43rem) {
-  .hero::before { background: linear-gradient(180deg, #0b0d1030, #0b0d10b0); }
-  .hero-photo { aspect-ratio: 1; }
+  .hero { display:block; }
+  .hero::before { background-size:auto 100%; background-position: 39% center; }
+  .hero .hero-copy { padding:2rem 6vw 1rem; text-align:center; }
+  .hero .hero-copy h1 { font-size:clamp(1.85rem,7.8vw,2.7rem); }
+  .hero-actions { justify-content:center; gap:.6rem; margin-top:1.2rem; }
+  .hero-actions .button { width:13rem; }
+  .hero .hero-photo { width:89%; margin:1rem auto; }
+  .hero-stack { margin-left:1%; }
+  .hero-controls { width:100%; margin-top:.6rem; }
 }
 .member-portrait .portrait-matheus-bronze { object-position: 50% 25%; }
 .member-portrait .portrait-daniel-lisboa { object-position: 38% 15%; }

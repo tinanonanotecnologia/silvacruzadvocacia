@@ -169,35 +169,71 @@ document.addEventListener("keydown", (event) => {
 })();
 
 {
-  const slides = Array.from(document.querySelectorAll(".hero-photo > .hero-slide"), photo => {
-    const frame = document.createElement("div");
-    frame.className = "hero-frame";
-    const ambient = photo.cloneNode(false);
-    ambient.className = "hero-ambient";
-    ambient.alt = "";
-    const subject = document.createElement("div");
-    subject.className = "hero-subject";
-    photo.replaceWith(frame);
-    subject.append(photo);
-    frame.append(ambient, subject);
-    return frame;
-  });
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  function rotatePhotos() {
-    const duration = slides.length * 7000;
-    slides.forEach((slide, index) => {
-      slide.getAnimations().forEach(animation => animation.cancel());
-      if (motion.matches) slide.animate([
-        { opacity: 1, offset: 0 },
-        { opacity: 1, offset: 6000 / duration },
-        { opacity: 0, offset: 7000 / duration },
-        { opacity: 0, offset: 1 - 1000 / duration },
-        { opacity: 1, offset: 1 }
-      ], { duration, iterations: Infinity, delay: index * 7000 - duration });
+  const gallery = document.querySelector(".hero-photo");
+  const photos = Array.from(gallery?.querySelectorAll(".hero-slide") ?? []);
+  if (photos.length) {
+    const order = ["dc85bb9296cdab70", "abertura-fachada-projeto", "00a35350ec0a411f"];
+    const rank = photo => order.findIndex(id => photo.src.includes(id)) + 1 || 4;
+    photos.sort((a,b) => rank(a) - rank(b));
+    const stack = document.createElement("div");
+    stack.className = "hero-stack";
+    gallery.append(stack);
+    gallery.setAttribute("aria-label", "Fotos do escritório e da equipe");
+    const frames = photos.map(photo => {
+      const frame = document.createElement("div");
+      frame.className = "hero-frame";
+      const subject = document.createElement("div");
+      subject.className = "hero-subject";
+      photo.draggable = false;
+      subject.append(photo);
+      frame.append(subject);
+      stack.append(frame);
+      return frame;
     });
-  }
-  if (slides.length > 1) {
-    rotatePhotos();
-    motion.addEventListener("change", rotatePhotos);
+    const controls = document.createElement("div");
+    controls.className = "hero-controls";
+    let current = 0;
+    let timer;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    function schedule() {
+      clearTimeout(timer);
+      if (frames.length > 1 && motion.matches && !document.hidden && !gallery.querySelector(":focus-visible") &&
+          !(matchMedia("(hover:hover)").matches && gallery.matches(":hover")))
+        timer = setTimeout(() => show(current + 1), 7000);
+    }
+    function show(index) {
+      current = (index + frames.length) % frames.length;
+      frames.forEach((frame,i) => {
+        frame.dataset.depth = (i - current + frames.length) % frames.length;
+        frame.setAttribute("aria-hidden", String(i !== current));
+        dots[i].setAttribute("aria-current", String(i === current));
+      });
+      schedule();
+    }
+    function button(label, action, arrow = false) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("aria-label", label);
+      if (arrow) item.className = "hero-arrow";
+      item.addEventListener("click", action);
+      controls.append(item);
+      return item;
+    }
+    button("Foto anterior", () => show(current - 1), true);
+    const dots = photos.map((photo,i) => button("Mostrar foto " + (i + 1), () => show(i)));
+    button("Próxima foto", () => show(current + 1), true);
+    if (frames.length > 1) {
+      gallery.append(controls);
+      for (const event of ["mouseenter","mouseleave","focusin","focusout"])
+        gallery.addEventListener(event, () => requestAnimationFrame(schedule));
+      document.addEventListener("visibilitychange", schedule);
+      motion.addEventListener("change", schedule);
+      let start;
+      stack.addEventListener("pointerdown", e => { start = e.clientX; stack.setPointerCapture(e.pointerId); });
+      stack.addEventListener("pointerup", e => {
+        if (Math.abs(e.clientX - start) > 40) show(current + (e.clientX < start ? 1 : -1));
+      });
+    }
+    show(0);
   }
 }
