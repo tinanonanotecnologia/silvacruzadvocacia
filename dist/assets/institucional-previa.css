@@ -189,7 +189,19 @@
   filter: brightness(1.06) saturate(1.12);
 }
 .hero-photo .hero-slide:first-child { opacity: 1; }
-.hero-photo .hero-slide--fachada-projeto { object-position: center 18%; }
+.hero-photo .hero-slide--fachada-projeto {
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  /* Preserve the roof and gate throughout the animated crossfade. */
+  transform: none !important;
+}
+@media (min-width: 43.001rem) {
+  .hero-photo .hero-slide--fachada-projeto {
+    padding: calc(var(--header-height) + 2px) 0 0 48%;
+    object-position: right center;
+  }
+}
 .hero-photo .hero-slide--equipe-interna { object-position: center 27%; }
 .hero-photo .hero-slide--equipe-fachada { object-position: center 64%; }
 
@@ -199,7 +211,7 @@
   .hero::before { background: linear-gradient(180deg, #0b0d1030, #0b0d10b0); }
   .hero-photo { aspect-ratio: 1.42; }
   .hero-photo .hero-slide { aspect-ratio: auto; }
-  .hero-photo .hero-slide--fachada-projeto { object-position: center 14%; }
+  .hero-photo:has(.hero-slide--fachada-projeto) { aspect-ratio: 1; }
   .hero-photo .hero-slide--equipe-interna { object-position: center 28%; }
   .hero-photo .hero-slide--equipe-fachada { object-position: center 67%; }
 }
