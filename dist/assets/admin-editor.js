@@ -94,7 +94,7 @@ for (const input of document.querySelectorAll('form input[type="file"][name="cap
   const preview = form.querySelector(".banner-preview");
   const limiteCapa = preview ? 900 * 1024 : 380 * 1024;
   const miniatura = preview ?? input.closest("details")?.querySelector("[data-member-photo]");
-  const original = miniatura?.src;
+  const original = miniatura?.getAttribute("src");
   let fotoLocal;
   let revisao = 0;
   let preparando = false;
@@ -102,11 +102,12 @@ for (const input of document.querySelectorAll('form input[type="file"][name="cap
   input.addEventListener("change", async () => {
     const atual = ++revisao;
     const arquivo = input.files[0];
-    if (preview) preview.hidden = !arquivo;
+    if (preview) preview.closest(".banner-stage").hidden = !arquivo && !original;
     if (miniatura) {
       if (fotoLocal) URL.revokeObjectURL(fotoLocal);
       fotoLocal = arquivo ? URL.createObjectURL(arquivo) : undefined;
-      miniatura.src = fotoLocal ?? original;
+      if (fotoLocal || original) miniatura.src = fotoLocal ?? original;
+      else miniatura.removeAttribute("src");
     }
     input.setCustomValidity("");
     preparando = Boolean(arquivo && arquivo.size > limiteCapa);
