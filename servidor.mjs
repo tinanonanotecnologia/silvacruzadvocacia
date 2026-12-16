@@ -41,7 +41,7 @@ site.use((req, res, next) => {
 
   const caminho = req.path;
   const extensao = posix.extname(caminho).toLowerCase();
-  const rotaTecnica = /^\/(?:api|admin|assets|blog-capa|equipe-foto)(?:\/|$)/i.test(caminho);
+  const rotaTecnica = /^\/(?:api|admin|assets|blog-capa|equipe-foto|abertura-foto)(?:\/|$)/i.test(caminho);
   if (caminho === '/' || rotaTecnica || (extensao && extensao !== '.html') || !req.accepts('html')) return next();
 
   return res.set('Cache-Control', 'no-store').redirect(302, '/');

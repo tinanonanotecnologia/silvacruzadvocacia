@@ -167,3 +167,25 @@ document.addEventListener("keydown", (event) => {
 
   for (const title of titles) observer.observe(title);
 })();
+
+{
+  const slides = document.querySelectorAll(".hero-photo .hero-slide");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  function rotatePhotos() {
+    const duration = slides.length * 7000;
+    slides.forEach((slide, index) => {
+      slide.getAnimations().forEach(animation => animation.cancel());
+      if (motion.matches) slide.animate([
+        { opacity: 1, transform: "scale(1.009)", offset: 0 },
+        { opacity: 1, transform: "scale(1.043)", offset: 6000 / duration },
+        { opacity: 0, transform: "scale(1.049)", offset: 7000 / duration },
+        { opacity: 0, transform: "scale(1.003)", offset: 1 - 1000 / duration },
+        { opacity: 1, transform: "scale(1.009)", offset: 1 }
+      ], { duration, iterations: Infinity, delay: index * 7000 - duration });
+    });
+  }
+  if (slides.length > 1) {
+    rotatePhotos();
+    motion.addEventListener("change", rotatePhotos);
+  }
+}

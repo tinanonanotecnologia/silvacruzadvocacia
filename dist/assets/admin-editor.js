@@ -58,6 +58,12 @@ for (const form of document.querySelectorAll("[data-delete-article]")) {
   });
 }
 
+for (const form of document.querySelectorAll("[data-delete-banner]")) {
+  form.addEventListener("submit", event => {
+    if (!window.confirm("Excluir esta foto da abertura do site?")) event.preventDefault();
+  });
+}
+
 async function reduzirCapa(arquivo, limite) {
   const imagem = await createImageBitmap(arquivo);
   try {
@@ -85,8 +91,9 @@ async function reduzirCapa(arquivo, limite) {
 for (const input of document.querySelectorAll('form input[type="file"][name="capa"], form input[type="file"][name="foto"]')) {
   const form = input.form;
   const status = input.parentElement.querySelector("[data-cover-status]");
-  const limiteCapa = 380 * 1024;
-  const miniatura = input.closest("details")?.querySelector("[data-member-photo]");
+  const preview = form.querySelector(".banner-preview");
+  const limiteCapa = preview ? 900 * 1024 : 380 * 1024;
+  const miniatura = preview ?? input.closest("details")?.querySelector("[data-member-photo]");
   const original = miniatura?.src;
   let fotoLocal;
   let revisao = 0;
@@ -95,6 +102,7 @@ for (const input of document.querySelectorAll('form input[type="file"][name="cap
   input.addEventListener("change", async () => {
     const atual = ++revisao;
     const arquivo = input.files[0];
+    if (preview) preview.hidden = !arquivo;
     if (miniatura) {
       if (fotoLocal) URL.revokeObjectURL(fotoLocal);
       fotoLocal = arquivo ? URL.createObjectURL(arquivo) : undefined;
