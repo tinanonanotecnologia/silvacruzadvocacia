@@ -181,52 +181,54 @@
 }
 .institutional-tablist .line-icon { --icon-size: 1.2rem; }
 .institutional-tablist button[aria-selected="true"] .line-icon { filter: brightness(.15); }
-.hero-photo { overflow: hidden; }
-.hero-photo .hero-slide {
+.hero .hero-photo { overflow: hidden; mask-image: none; }
+.hero .hero-photo:empty, .hero-photo::after { display: none; }
+.hero-photo > * { position: absolute; inset: 0; opacity: 0; }
+.hero-photo > :first-child { opacity: 1; }
+.hero-photo .hero-slide { object-fit: contain; object-position: center; aspect-ratio: auto; }
+.hero-frame { overflow: hidden; isolation: isolate; }
+.hero-frame .hero-ambient {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  filter: brightness(1.06) saturate(1.12);
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(32px) brightness(.62);
+  z-index: -1;
 }
-.hero-photo .hero-slide:first-child { opacity: 1; }
-.hero-photo .hero-slide--fachada-projeto {
-  box-sizing: border-box;
-  object-fit: contain;
-  object-position: center;
-  /* Preserve the roof and gate throughout the animated crossfade. */
-  transform: none !important;
+.hero-subject { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.hero-frame:has(.hero-ambient:is([src*="/dc85bb9296cdab70"], [src*="/00a35350ec0a411f"])) {
+  background: #000;
 }
+.hero-frame .hero-ambient:is([src*="/dc85bb9296cdab70"], [src*="/00a35350ec0a411f"]) { display: none; }
+/* Only the empty black margins of these two studio portraits extend outside the frame. */
+.hero-subject .hero-slide:is([src*="/dc85bb9296cdab70"], [src*="/00a35350ec0a411f"]) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 100cqh);
+  height: auto;
+  transform: translate(-50%, -57.5%);
+
+}
+.hero-subject .hero-slide[src*="/00a35350ec0a411f"] { transform: translate(-50%, -60.5%); }
 @media (min-width: 43.001rem) {
-  .hero-photo .hero-slide--fachada-projeto {
-    padding: calc(var(--header-height) + 2px) 0 0 48%;
+  .hero { min-height: calc(var(--header-height) + clamp(23rem, 40vw, 43rem)); }
+  .hero-grid { grid-template-columns: 50% 50%; }
+  .hero .hero-photo {
+    top: calc(var(--header-height) + 2px);
+    left: 25%;
+    mask-image: linear-gradient(90deg, transparent, black 35%);
+  }
+  .hero-subject { left: 34%; }
+  .hero-subject .hero-slide--fachada-projeto {
     object-position: right center;
+    mask-image: linear-gradient(90deg, transparent max(0%, 100% - 100cqh), black max(11%, 100% - 89cqh));
   }
 }
-.hero-photo .hero-slide--equipe-interna { object-position: center 27%; }
-.hero-photo .hero-slide--equipe-fachada { object-position: center 64%; }
-
-.hero .hero-photo:empty { display: none; }
-
 @media (max-width: 43rem) {
   .hero::before { background: linear-gradient(180deg, #0b0d1030, #0b0d10b0); }
-  .hero-photo { aspect-ratio: 1.42; }
-  .hero-photo .hero-slide { aspect-ratio: auto; }
-  .hero-photo:has(.hero-slide--fachada-projeto) { aspect-ratio: 1; }
-  .hero-photo .hero-slide--equipe-interna { object-position: center 28%; }
-  .hero-photo .hero-slide--equipe-fachada { object-position: center 67%; }
-}
-@media (min-width: 43.001rem) {
-  .hero .hero-photo {
-    left: 23%;
-    mask-image: linear-gradient(90deg, transparent, #000 22%);
-  }
-  .hero-photo::after {
-    background: linear-gradient(90deg, #0b0d10ad, #0b0d1070 30%, #0b0d1026 64%, transparent 86%),
-      linear-gradient(180deg, #0b0d1026, transparent 30%);
-  }
-}
-@media (max-width: 43rem) {
-  .hero-photo::after { background: linear-gradient(180deg, #0b0d1030, transparent 28%); }
+  .hero-photo { aspect-ratio: 1; }
 }
 .member-portrait .portrait-matheus-bronze { object-position: 50% 25%; }
 .member-portrait .portrait-daniel-lisboa { object-position: 38% 15%; }
