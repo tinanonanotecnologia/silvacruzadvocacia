@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="/assets/site.css?v=22">
   <link rel="stylesheet" href="/galeria/galeria.css?v=7">
   <script type="module" src="/galeria/galeria.js?v=10"></script>
-  <script defer src="/assets/site.js?v=9"></script>
+  <script defer src="/assets/site.js?v=12"></script>
+  <link rel="stylesheet" href="/assets/plantao.css?v=5">
+  <script defer src="/assets/plantao.js?v=3"></script>
 </head>
 <body class="gallery-page">
   <header class="site-header">
@@ -21,7 +23,7 @@
       </a>
       <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>
         <span class="menu-icon" aria-hidden="true"></span> Menu
-      </button>
+      <script>if(matchMedia('(max-width:43rem)').matches) document.currentScript.parentElement.hidden=false</script></button>
       <nav class="navigation" id="menu-principal" aria-label="Navegação principal">
         <ul>
           <li><a href="/#inicio">Início</a></li>
@@ -32,10 +34,10 @@
           <li><a href="/galeria/" aria-current="page">Galeria</a></li>
           <li><a href="/#blog">Blog</a></li>
           <li><a href="/#contato">Contato</a></li>
-          <li class="mobile-contact"><a class="button button-plain" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">Fale com um advogado</a></li>
+          <li class="mobile-contact"><div class="sc-glass sc-general"><a class="glass-start" data-state="idle" href="https://wa.me/5591991617385">Fale com um advogado<span aria-hidden="true">→</span></a></div></li>
         </ul>
       </nav>
-      <a class="button button-plain header-contact" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">Fale com um advogado</a>
+      <div class="sc-glass sc-general sc-top"><a class="glass-start" data-state="idle" href="https://wa.me/5591991617385">Fale com um advogado<span aria-hidden="true">→</span></a></div>
     </div>
   </header>
   <main class="gallery-main">

@@ -1,0 +1,2 @@
+import tailwind from '@tailwindcss/vite'
+export default {plugins:[tailwind()],define:{'process.env.NODE_ENV':'"production"'},build:{lib:{entry:'src/main.tsx',name:'Plantao',formats:['iife'],fileName:()=> 'plantao.js',cssFileName:'plantao'}}}

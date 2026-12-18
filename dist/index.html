@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/institucional-previa.css?v=24">
   <link rel="stylesheet" href="assets/blog.css?v=2">
   <link rel="stylesheet" href="assets/contato.css?v=3">
-  <script src="assets/site.js?v=11" defer></script>
+  <script src="assets/site.js?v=12" defer></script>
   <script src="assets/carrossel.js?v=2" defer></script>
   <script src="assets/social.js?v=2" defer></script>
   <script src="assets/contato.js?v=2" defer></script>
@@ -53,6 +53,8 @@
   <script src="assets/institucional-abas.js" defer></script>
   <link rel="stylesheet" href="/galeria/galeria.css?v=7">
   <script type="module" src="assets/projeto-arquitetonico.js?v=10"></script>
+  <link rel="stylesheet" href="/assets/plantao.css?v=5">
+  <script defer src="/assets/plantao.js?v=3"></script>
 </head>
 <body id="inicio" tabindex="-1">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -63,7 +65,7 @@
       </a>
       <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>
         <span class="menu-icon" aria-hidden="true"></span> Menu
-      </button>
+      <script>if(matchMedia('(max-width:43rem)').matches) document.currentScript.parentElement.hidden=false</script></button>
       <nav class="navigation" id="menu-principal" aria-label="Navegação principal">
         <ul>
           <li><a href="#inicio" aria-current="location">Início</a></li>
@@ -74,10 +76,10 @@
           <li><a href="/galeria/">Galeria</a></li>
           <li><a href="#blog">Blog</a></li>
           <li><a href="#contato">Contato</a></li>
-          <li class="mobile-contact"><a class="button button-plain" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">Fale com um advogado</a></li>
+          <li class="mobile-contact"><div class="sc-glass sc-general"><a class="glass-start" data-state="idle" href="https://wa.me/5591991617385">Fale com um advogado<span aria-hidden="true">→</span></a></div></li>
         </ul>
       </nav>
-      <a class="button button-plain header-contact" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">Fale com um advogado</a>
+      <div class="sc-glass sc-general sc-top"><a class="glass-start" data-state="idle" href="https://wa.me/5591991617385">Fale com um advogado<span aria-hidden="true">→</span></a></div>
     </div>
   </header>
 
@@ -87,14 +89,8 @@
         <div class="hero-copy">
           <h1 id="titulo">Advocacia que combina excelência, estratégia e propósito.</h1>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://wa.me/5591991617385" aria-label="Fale com um advogado pelo WhatsApp">
-              <span class="hero-whatsapp" aria-hidden="true"></span>
-              Fale com um advogado
-            </a>
-            <a class="button button-plain" href="https://wa.me/5591980195573?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20o%20Plant%C3%A3o%20Criminal%20do%20escrit%C3%B3rio%20Silva%20Cruz%20Advogados." aria-label="Plantão Criminal pelo WhatsApp">
-              <span class="hero-whatsapp hero-whatsapp--criminal" aria-hidden="true"></span>
-              Plantão Criminal
-            </a>
+            <div class="sc-glass sc-general"><a class="glass-start" data-state="idle" href="https://wa.me/5591991617385">Fale com um advogado</a></div>
+            <div id="vidro" class="sc-glass"><a class="glass-start" data-state="idle" href="https://wa.me/5591980195573?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20o%20Plant%C3%A3o%20Criminal%20do%20escrit%C3%B3rio%20Silva%20Cruz%20Advogados.">Plantão Criminal<span aria-hidden="true">→</span></a></div>
           </div>
         </div>
       </div>

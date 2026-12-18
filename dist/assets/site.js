@@ -1,7 +1,7 @@
 const toggle = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#menu-principal");
 const sections = navigation.querySelectorAll("a:not(.button)");
-const compact = window.matchMedia("(max-width: 57.5rem)");
+const compact = window.matchMedia(document.querySelector(".sc-top") ? "(max-width: 72rem)" : "(max-width: 57.5rem)");
 
 function setMenu(open) {
   toggle.hidden = !compact.matches;
